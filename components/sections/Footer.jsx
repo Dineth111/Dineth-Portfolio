@@ -12,7 +12,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="py-16 sm:py-20 px-4 sm:px-8 bg-[#010410] dark:bg-[#010410] light:bg-slate-900 text-slate-300 border-t border-white/10 dark:border-white/10 light:border-slate-800 relative z-10">
+    <footer className="py-16 sm:py-20 px-4 sm:px-8 bg-slate-900 dark:bg-[#010410] text-slate-300 border-t border-slate-800 dark:border-white/10 relative z-10">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-12 pb-12 border-b border-white/10">
           {/* Col 1: Brand & Bio */}

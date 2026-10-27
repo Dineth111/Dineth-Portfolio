@@ -55,7 +55,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500 ${
         isScrolled
-          ? 'py-3.5 bg-[#020617]/85 dark:bg-[#020617]/85 light:bg-white/85 backdrop-blur-xl border-b border-white/10 dark:border-white/10 light:border-slate-200/80 shadow-lg shadow-black/20'
+          ? 'py-3.5 bg-white/90 dark:bg-[#020617]/90 backdrop-blur-xl border-b border-slate-200/90 dark:border-white/10 shadow-lg shadow-black/5 dark:shadow-black/20'
           : 'py-6 bg-transparent'
       }`}
     >
@@ -69,7 +69,7 @@ export function Navbar() {
           <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-black group-hover:rotate-6 transition-transform shadow-[0_0_20px_rgba(16,185,129,0.4)]">
             D
           </div>
-          <span className="text-xl font-black tracking-tight uppercase text-white light:text-slate-900 hidden sm:block">
+          <span className="text-xl font-black tracking-tight uppercase text-slate-900 dark:text-white hidden sm:block">
             Sanjula<span className="text-emerald-500">.</span>
           </span>
         </a>
@@ -86,8 +86,8 @@ export function Navbar() {
                 href={link.href}
                 className={`text-[11px] font-bold uppercase tracking-[0.25em] transition-all relative py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded ${
                   isActive
-                    ? 'text-emerald-400 dark:text-emerald-400 light:text-emerald-600'
-                    : 'text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-white dark:hover:text-white light:hover:text-black'
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
                 {link.name}
@@ -119,7 +119,7 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             aria-label={isMobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={isMobileMenuOpen}
           >
@@ -136,10 +136,10 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden fixed inset-0 top-[65px] z-40 bg-[#020617]/98 backdrop-blur-2xl px-6 py-8 flex flex-col justify-between overflow-y-auto"
+            className="md:hidden fixed inset-0 top-[65px] z-40 bg-white/95 dark:bg-[#020617]/98 backdrop-blur-2xl px-6 py-8 flex flex-col justify-between overflow-y-auto"
           >
             <div className="flex flex-col space-y-4 my-auto">
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400">
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
                 Menu Directory
               </span>
               {navLinks.map((link, idx) => {
@@ -154,8 +154,8 @@ export function Navbar() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.05 }}
-                    className={`text-2xl sm:text-3xl font-black uppercase tracking-wider py-2 flex items-center justify-between border-b border-white/5 ${
-                      isActive ? 'text-emerald-400' : 'text-slate-200'
+                    className={`text-2xl sm:text-3xl font-black uppercase tracking-wider py-2 flex items-center justify-between border-b border-slate-200 dark:border-white/5 ${
+                      isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -165,13 +165,13 @@ export function Navbar() {
               })}
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-4">
+            <div className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-4">
               <div className="flex items-center gap-3">
                 <a
                   href={portfolioData.personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                   aria-label="GitHub Profile"
                 >
                   <Github size={18} />
@@ -180,14 +180,14 @@ export function Navbar() {
                   href={portfolioData.personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin size={18} />
                 </a>
                 <a
                   href={`mailto:${portfolioData.personal.email}`}
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:bg-white/10 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                   aria-label="Send Email"
                 >
                   <Mail size={18} />

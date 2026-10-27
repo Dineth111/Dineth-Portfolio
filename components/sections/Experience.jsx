@@ -27,7 +27,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="py-24 sm:py-36 px-4 sm:px-8 relative bg-[#020617] dark:bg-[#020617] light:bg-slate-50 transition-colors"
+      className="py-24 sm:py-36 px-4 sm:px-8 relative bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors"
       aria-label="Experience and Education Timeline"
     >
       <div className="max-w-7xl mx-auto">
@@ -46,14 +46,14 @@ export function Experience() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight uppercase text-white dark:text-white light:text-slate-900 mb-6"
+              className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight uppercase text-slate-950 dark:text-white mb-6"
             >
               Career & <br />
-              <span className="text-emerald-400 italic">Education</span>
+              <span className="text-emerald-500 italic">Education</span>
               <span className="text-emerald-500">.</span>
             </motion.h2>
 
-            <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 font-light leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-light leading-relaxed mb-8">
               Documented track record from university studies at SLIIT to managing IT initiatives at AASL IT Division and engineering real-world applications.
             </p>
 
@@ -78,30 +78,30 @@ export function Experience() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="relative glass-card p-6 sm:p-8 rounded-3xl border border-white/10 dark:border-white/10 light:border-slate-200 bg-white/[0.02] dark:bg-white/[0.02] light:bg-white/90 shadow-xl hover:border-emerald-500/30 transition-all sm:ml-6 group"
+                className="relative glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/[0.02] shadow-xl hover:border-emerald-500/30 transition-all sm:ml-6 group"
               >
                 {/* Timeline node marker */}
-                <div className="hidden sm:flex absolute -left-10 top-8 w-8 h-8 rounded-full bg-[#020617] dark:bg-[#020617] light:bg-white border-2 border-emerald-500 items-center justify-center shadow-[0_0_12px_rgba(16,185,129,0.5)]">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <div className="hidden sm:flex absolute -left-10 top-8 w-8 h-8 rounded-full bg-white dark:bg-[#020617] border-2 border-emerald-500 items-center justify-center shadow-[0_0_12px_rgba(16,185,129,0.5)]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-100 flex items-center justify-center border border-white/10 dark:border-white/10 light:border-slate-200 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center border border-slate-200 dark:border-white/10 shrink-0">
                       {getExperienceIcon(exp.iconType)}
                     </div>
                     <div>
-                      <h3 className="text-xl font-black uppercase tracking-tight text-white dark:text-white light:text-slate-900 group-hover:text-emerald-400 transition-colors">
+                      <h3 className="text-xl font-black uppercase tracking-tight text-slate-950 dark:text-white group-hover:text-emerald-500 transition-colors">
                         {exp.title}
                       </h3>
-                      <p className="text-xs uppercase font-bold text-slate-400 dark:text-slate-400 light:text-slate-600 tracking-wider">
+                      <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                         {exp.company}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 self-start">
-                    <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                       {exp.period}
                     </span>
                     <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500 hidden sm:inline-block">
@@ -111,7 +111,7 @@ export function Experience() {
                 </div>
 
                 {/* Details summary */}
-                <p className="text-xs sm:text-sm text-slate-300 dark:text-slate-300 light:text-slate-700 font-light leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed mb-4">
                   {exp.details}
                 </p>
 
@@ -120,20 +120,20 @@ export function Experience() {
                   {exp.achievements.map((item, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2.5 text-xs text-slate-400 dark:text-slate-400 light:text-slate-600"
+                      className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400"
                     >
-                      <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 size={14} className="text-emerald-500 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
                 {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5 dark:border-white/5 light:border-slate-100">
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-200 dark:border-white/5">
                   {exp.tech.map((t) => (
                     <span
                       key={t}
-                      className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 dark:bg-white/5 light:bg-slate-100 text-slate-300 dark:text-slate-300 light:text-slate-700 border border-white/5 dark:border-white/5 light:border-slate-200"
+                      className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5"
                     >
                       {t}
                     </span>

@@ -88,7 +88,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 sm:py-36 px-4 sm:px-8 relative bg-[#020617] dark:bg-[#020617] light:bg-slate-100 transition-colors overflow-hidden"
+      className="py-24 sm:py-36 px-4 sm:px-8 relative bg-slate-100/70 dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors overflow-hidden"
       aria-label="Contact Section"
     >
       {/* Radial ambient glow */}
@@ -109,24 +109,24 @@ export function Contact() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight uppercase text-white dark:text-white light:text-slate-900"
+            className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight uppercase text-slate-950 dark:text-white"
           >
-            Let&apos;s Build <span className="text-emerald-400 italic">Together</span>
+            Let&apos;s Build <span className="text-emerald-500 italic">Together</span>
             <span className="text-emerald-500">.</span>
           </motion.h2>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column: Direct Contact Info & Availability */}
-          <div className="lg:col-span-5 glass-card p-8 sm:p-10 rounded-3xl border border-white/10 dark:border-white/10 light:border-slate-300 bg-white/[0.02] dark:bg-white/[0.02] light:bg-white/90 shadow-2xl flex flex-col justify-between">
+          <div className="lg:col-span-5 glass-card p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-white/[0.02] shadow-2xl flex flex-col justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-2">
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-2">
                 Direct Channels
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white dark:text-white light:text-slate-900 mb-4 italic">
+              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-950 dark:text-white mb-4 italic">
                 Get In Touch
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 dark:text-slate-300 light:text-slate-600 font-light leading-relaxed mb-8">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed mb-8">
                 Available for full-time engineering positions, freelance software contracts, and technical consulting.
               </p>
 
@@ -135,22 +135,22 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="w-full p-4 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-slate-100 hover:bg-white/10 dark:hover:bg-white/10 light:hover:bg-slate-200 border border-white/10 dark:border-white/10 light:border-slate-200 flex items-center justify-between group transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-between group transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                   aria-label="Copy email address"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
                       <Mail size={18} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Email Address</p>
-                      <p className="text-xs sm:text-sm font-semibold text-white dark:text-white light:text-slate-800 truncate">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Email Address</p>
+                      <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
                         {personal.email}
                       </p>
                     </div>
                   </div>
-                  <div className="text-slate-400 group-hover:text-emerald-400 ml-2 shrink-0">
-                    {copiedEmail ? <Check size={18} className="text-emerald-400" /> : <Copy size={18} />}
+                  <div className="text-slate-400 group-hover:text-emerald-500 ml-2 shrink-0">
+                    {copiedEmail ? <Check size={18} className="text-emerald-500" /> : <Copy size={18} />}
                   </div>
                 </button>
 
@@ -159,32 +159,32 @@ export function Contact() {
                   href={personal.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full p-4 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-slate-100 hover:bg-white/10 dark:hover:bg-white/10 light:hover:bg-slate-200 border border-white/10 dark:border-white/10 light:border-slate-200 flex items-center justify-between group transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-between group transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 shrink-0">
                       <MessageSquare size={18} />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">WhatsApp Direct</p>
-                      <p className="text-xs sm:text-sm font-semibold text-white dark:text-white light:text-slate-800">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">WhatsApp Direct</p>
+                      <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                         {personal.whatsapp}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-cyan-400 group-hover:underline">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400 group-hover:underline">
                     Chat &rarr;
                   </span>
                 </a>
 
                 {/* Location */}
-                <div className="p-4 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-slate-100 border border-white/10 dark:border-white/10 light:border-slate-200 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Location Base</p>
-                    <p className="text-xs sm:text-sm font-semibold text-white dark:text-white light:text-slate-800">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Location Base</p>
+                    <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                       {personal.location}
                     </p>
                   </div>
@@ -193,21 +193,21 @@ export function Contact() {
             </div>
 
             {/* Operating Availability and SLA */}
-            <div className="pt-8 mt-8 border-t border-white/10 dark:border-white/10 light:border-slate-200">
+            <div className="pt-8 mt-8 border-t border-slate-200 dark:border-white/10">
               <div className="flex items-center gap-2 mb-3">
-                <Clock size={15} className="text-emerald-400" />
-                <span className="text-[10px] uppercase font-black tracking-widest text-slate-400">
+                <Clock size={15} className="text-emerald-500" />
+                <span className="text-[10px] uppercase font-black tracking-widest text-slate-500 dark:text-slate-400">
                   Availability & Response
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-[10px] uppercase text-slate-400 block font-semibold">Active Hours</span>
-                  <span className="font-bold text-white dark:text-white light:text-slate-800">{personal.workingHours}</span>
+                  <span className="text-[10px] uppercase text-slate-500 dark:text-slate-400 block font-semibold">Active Hours</span>
+                  <span className="font-bold text-slate-900 dark:text-white">{personal.workingHours}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase text-slate-400 block font-semibold">Response Time</span>
-                  <span className="font-bold text-emerald-400">{personal.responseTime}</span>
+                  <span className="text-[10px] uppercase text-slate-500 dark:text-slate-400 block font-semibold">Response Time</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{personal.responseTime}</span>
                 </div>
               </div>
 
@@ -217,7 +217,7 @@ export function Contact() {
                   href={personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-200 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-colors"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   aria-label="GitHub Profile"
                 >
                   <Github size={16} />
@@ -226,20 +226,20 @@ export function Contact() {
                   href={personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-200 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-colors"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin size={16} />
                 </a>
                 <span className="text-[10px] uppercase font-bold text-slate-500 ml-auto">
-                  Status: <span className="text-emerald-400">{personal.availabilityStatus}</span>
+                  Status: <span className="text-emerald-600 dark:text-emerald-400">{personal.availabilityStatus}</span>
                 </span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Contact Form with Validation */}
-          <div className="lg:col-span-7 glass-card p-8 sm:p-12 rounded-3xl border border-white/10 dark:border-white/10 light:border-slate-300 bg-white/[0.02] dark:bg-white/[0.02] light:bg-white/95 shadow-2xl flex flex-col justify-between">
+          <div className="lg:col-span-7 glass-card p-8 sm:p-12 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-white/[0.02] shadow-2xl flex flex-col justify-between">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
               {/* Spam Honeypot Field */}
               <input
@@ -254,20 +254,20 @@ export function Contact() {
               <div className="grid sm:grid-cols-2 gap-6">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Your Name <span className="text-emerald-400">*</span>
+                  <label htmlFor="name" className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Your Name <span className="text-emerald-500">*</span>
                   </label>
                   <input
                     id="name"
                     type="text"
                     placeholder="Dineth Sanjula"
                     {...register('name')}
-                    className={`w-full px-4 py-3.5 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-50 border ${
-                      errors.name ? 'border-red-500/80' : 'border-white/10 dark:border-white/10 light:border-slate-300'
-                    } text-white dark:text-white light:text-slate-900 text-sm focus:outline-none focus:border-emerald-500/80 transition-colors placeholder:text-slate-500`}
+                    className={`w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${
+                      errors.name ? 'border-red-500/80' : 'border-slate-300 dark:border-white/10'
+                    } text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500`}
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                    <p className="mt-1.5 text-xs text-red-500 dark:text-red-400 flex items-center gap-1">
                       <AlertCircle size={12} /> {errors.name.message}
                     </p>
                   )}
@@ -275,20 +275,20 @@ export function Contact() {
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Your Email <span className="text-emerald-400">*</span>
+                  <label htmlFor="email" className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Your Email <span className="text-emerald-500">*</span>
                   </label>
                   <input
                     id="email"
                     type="email"
                     placeholder="dineth@example.com"
                     {...register('email')}
-                    className={`w-full px-4 py-3.5 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-50 border ${
-                      errors.email ? 'border-red-500/80' : 'border-white/10 dark:border-white/10 light:border-slate-300'
-                    } text-white dark:text-white light:text-slate-900 text-sm focus:outline-none focus:border-emerald-500/80 transition-colors placeholder:text-slate-500`}
+                    className={`w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${
+                      errors.email ? 'border-red-500/80' : 'border-slate-300 dark:border-white/10'
+                    } text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500`}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                    <p className="mt-1.5 text-xs text-red-500 dark:text-red-400 flex items-center gap-1">
                       <AlertCircle size={12} /> {errors.email.message}
                     </p>
                   )}
@@ -297,20 +297,20 @@ export function Contact() {
 
               {/* Project Type */}
               <div>
-                <label htmlFor="project" className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Project or Purpose <span className="text-emerald-400">*</span>
+                <label htmlFor="project" className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                  Project or Purpose <span className="text-emerald-500">*</span>
                 </label>
                 <input
                   id="project"
                   type="text"
                   placeholder="e.g. Mobile App Development, Full-Stack Portal, Job Opportunity"
                   {...register('project')}
-                  className={`w-full px-4 py-3.5 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-50 border ${
-                    errors.project ? 'border-red-500/80' : 'border-white/10 dark:border-white/10 light:border-slate-300'
-                  } text-white dark:text-white light:text-slate-900 text-sm focus:outline-none focus:border-emerald-500/80 transition-colors placeholder:text-slate-500`}
+                  className={`w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${
+                    errors.project ? 'border-red-500/80' : 'border-slate-300 dark:border-white/10'
+                  } text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500`}
                 />
                 {errors.project && (
-                  <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                  <p className="mt-1.5 text-xs text-red-500 dark:text-red-400 flex items-center gap-1">
                     <AlertCircle size={12} /> {errors.project.message}
                   </p>
                 )}
@@ -318,20 +318,20 @@ export function Contact() {
 
               {/* Message Field */}
               <div>
-                <label htmlFor="message" className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  Project Details / Message <span className="text-emerald-400">*</span>
+                <label htmlFor="message" className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                  Project Details / Message <span className="text-emerald-500">*</span>
                 </label>
                 <textarea
                   id="message"
                   rows={5}
                   placeholder="Tell me about your timeline, tech stack, and goals..."
                   {...register('message')}
-                  className={`w-full px-4 py-3.5 rounded-xl bg-white/5 dark:bg-white/5 light:bg-slate-50 border ${
-                    errors.message ? 'border-red-500/80' : 'border-white/10 dark:border-white/10 light:border-slate-300'
-                  } text-white dark:text-white light:text-slate-900 text-sm focus:outline-none focus:border-emerald-500/80 transition-colors placeholder:text-slate-500 resize-none`}
+                  className={`w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${
+                    errors.message ? 'border-red-500/80' : 'border-slate-300 dark:border-white/10'
+                  } text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none`}
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                  <p className="mt-1.5 text-xs text-red-500 dark:text-red-400 flex items-center gap-1">
                     <AlertCircle size={12} /> {errors.message.message}
                   </p>
                 )}

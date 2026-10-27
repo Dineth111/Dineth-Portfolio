@@ -95,7 +95,7 @@ export default function RootLayout({ children }) {
       <head>
         <JsonLd />
       </head>
-      <body className="font-outfit antialiased bg-[#020617] text-slate-100 min-h-screen">
+      <body className="font-outfit antialiased bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 min-h-screen transition-colors duration-300">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
           <LenisProvider>
             <ScrollProgress />

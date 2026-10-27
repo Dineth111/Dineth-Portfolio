@@ -10,7 +10,7 @@ import { Footer } from '@/components/sections/Footer';
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#020617] dark:bg-[#020617] light:bg-slate-50 transition-colors">
+    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 transition-colors duration-300">
       <Navbar />
       <main className="relative z-10 flex flex-col">
         <Hero />
