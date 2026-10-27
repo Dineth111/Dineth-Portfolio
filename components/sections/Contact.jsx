@@ -16,6 +16,7 @@ import {
   Github,
   Linkedin,
   Clock,
+  ExternalLink,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { contactFormSchema } from '@/lib/validation';
@@ -32,6 +33,7 @@ export function Contact() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(contactFormSchema),
@@ -44,7 +46,25 @@ export function Contact() {
     },
   });
 
-  const handleCopyEmail = async () => {
+  const formValues = watch();
+  const currentSubject = encodeURIComponent(
+    formValues.project
+      ? `Portfolio Inquiry: ${formValues.project} - from ${formValues.name || 'Visitor'}`
+      : 'Portfolio Project Inquiry'
+  );
+  const currentBody = encodeURIComponent(
+    `Hi Dineth,\n\nName: ${formValues.name || ''}\nEmail: ${formValues.email || ''}\nProject: ${
+      formValues.project || ''
+    }\n\nMessage:\n${formValues.message || ''}\n\nSent from your portfolio website.`
+  );
+  const directGmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}&su=${currentSubject}&body=${currentBody}`;
+  const directMailtoHref = `mailto:${personal.email}?subject=${currentSubject}&body=${currentBody}`;
+
+  const handleCopyEmail = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     try {
       await navigator.clipboard.writeText(personal.email);
       setCopiedEmail(true);
@@ -79,7 +99,7 @@ export function Contact() {
       const msg =
         err instanceof Error
           ? err.message
-          : 'Unable to send message. Please reach out to dinethsanjula647@gmail.com directly.';
+          : 'Unable to send message directly through server.';
       setErrorMessage(msg);
       setSubmissionStatus('error');
     }
@@ -131,28 +151,61 @@ export function Contact() {
               </p>
 
               <div className="space-y-4">
-                {/* Email with Click to Copy */}
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-between group transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                  aria-label="Copy email address"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
-                      <Mail size={18} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Email Address</p>
-                      <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
-                        {personal.email}
-                      </p>
-                    </div>
+                {/* Email Direct & Actions */}
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href={`mailto:${personal.email}`}
+                      className="flex items-center gap-3.5 min-w-0 group/mail flex-1"
+                      aria-label="Send direct email"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0 group-hover/mail:scale-105 transition-transform">
+                        <Mail size={18} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                          Email Address
+                          <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-normal lowercase">(click to mail)</span>
+                        </p>
+                        <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate group-hover/mail:text-emerald-600 dark:group-hover/mail:text-emerald-400 transition-colors">
+                          {personal.email}
+                        </p>
+                      </div>
+                    </a>
+
+                    {/* Copy Button */}
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="p-2.5 rounded-xl bg-slate-200/70 dark:bg-white/10 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-600 dark:text-slate-300 transition-colors shrink-0"
+                      title="Copy email to clipboard"
+                      aria-label="Copy email address"
+                    >
+                      {copiedEmail ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
+                    </button>
                   </div>
-                  <div className="text-slate-400 group-hover:text-emerald-500 ml-2 shrink-0">
-                    {copiedEmail ? <Check size={18} className="text-emerald-500" /> : <Copy size={18} />}
+
+                  {/* Quick-links: Gmail Web & Direct Mail App */}
+                  <div className="pt-2 border-t border-slate-200/80 dark:border-white/10 flex items-center gap-2">
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-1.5 px-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <Mail size={12} />
+                      Open in Gmail
+                      <ExternalLink size={10} />
+                    </a>
+                    <a
+                      href={`mailto:${personal.email}`}
+                      className="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <Send size={12} />
+                      Mail App
+                    </a>
                   </div>
-                </button>
+                </div>
 
                 {/* WhatsApp Direct */}
                 <a
@@ -337,8 +390,8 @@ export function Contact() {
                 )}
               </div>
 
-              {/* Submission Button */}
-              <div>
+              {/* Submission Button & Direct Actions */}
+              <div className="space-y-4">
                 <MagneticButton
                   type="submit"
                   className={`w-full py-4 rounded-xl text-white font-black text-xs uppercase tracking-[0.25em] flex items-center justify-center gap-2.5 transition-all shadow-xl ${
@@ -358,31 +411,102 @@ export function Contact() {
                     </>
                   )}
                 </MagneticButton>
+
+                {/* Direct Alternative Action Strip */}
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold">Prefer direct email client?</span>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={directGmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 font-bold text-[11px] transition-colors"
+                      title="Open filled message in Gmail"
+                    >
+                      <Mail size={12} />
+                      Open in Gmail &rarr;
+                    </a>
+                    <a
+                      href={directMailtoHref}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors"
+                      title="Open in system Mail app"
+                    >
+                      <Send size={12} />
+                      Mail App
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              {/* Success Notification */}
+              {/* Success Notification with Next Actions */}
               {submissionStatus === 'success' && (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3 text-emerald-400 text-xs font-semibold"
+                  className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs space-y-3"
                 >
-                  <CheckCircle2 size={18} className="shrink-0" />
-                  <span>
-                    Thank you! Your message has been delivered. I will respond to your email within 24 hours.
-                  </span>
+                  <div className="flex items-center gap-2.5 font-bold text-sm text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 size={20} className="shrink-0 text-emerald-500" />
+                    <span>Message Delivered to Dineth!</span>
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">
+                    Thank you for reaching out! Your message has been received by Dineth Sanjula (dinethsanjula647@gmail.com). You can expect a response within 24 hours.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <a
+                      href={directGmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-500 transition-colors shadow-sm"
+                    >
+                      <Mail size={12} />
+                      Open Copy in Gmail &rarr;
+                    </a>
+                    <a
+                      href={personal.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-slate-200 font-bold text-[11px] hover:bg-slate-300 dark:hover:bg-white/20 transition-colors"
+                    >
+                      <MessageSquare size={12} />
+                      Follow up on WhatsApp
+                    </a>
+                  </div>
                 </motion.div>
               )}
 
-              {/* Error Notification */}
+              {/* Error Notification with Immediate Fallback */}
               {submissionStatus === 'error' && (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-400 text-xs font-semibold"
+                  className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs space-y-3"
                 >
-                  <AlertCircle size={18} className="shrink-0" />
-                  <span>{errorMessage}</span>
+                  <div className="flex items-center gap-2.5 font-bold text-sm text-amber-800 dark:text-amber-300">
+                    <AlertCircle size={20} className="shrink-0 text-amber-500" />
+                    <span>Direct Email Backup Ready</span>
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">
+                    {errorMessage} Don&apos;t worry — your message is preserved. Click below to send it immediately via Gmail or your email application:
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <a
+                      href={directGmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs hover:bg-red-500 transition-colors shadow-md"
+                    >
+                      <Mail size={14} />
+                      Transmit via Gmail &rarr;
+                    </a>
+                    <a
+                      href={directMailtoHref}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white font-bold text-xs hover:bg-slate-700 dark:hover:bg-slate-600 transition-colors shadow-md"
+                    >
+                      <Send size={14} />
+                      Send via Mail App
+                    </a>
+                  </div>
                 </motion.div>
               )}
             </form>

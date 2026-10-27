@@ -18,6 +18,7 @@ export const portfolioData = {
     educationInstitution: "SLIIT KANDY UNI",
     educationDegree: "BSc (Hons) in Information Technology (Reading) • HND in IT (2025)",
     email: "dinethsanjula647@gmail.com",
+    gmailUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=dinethsanjula647@gmail.com",
     whatsapp: "0711424377",
     whatsappUrl: "https://wa.me/94711424377",
     github: "https://github.com/Dineth111",
