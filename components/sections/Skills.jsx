@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Smartphone,
@@ -12,14 +12,15 @@ import {
   Cpu,
   Globe,
   Briefcase,
-  Layers,
-  Radio,
+  Play,
+  Pause,
   ExternalLink,
-  Search,
   CheckCircle2,
   Sparkles,
-  Sliders,
-  Maximize2
+  RotateCw,
+  Compass,
+  Zap,
+  Layers
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 
@@ -189,27 +190,31 @@ const ARCHITECTURE_METRICS = {
   }
 };
 
-function getSkillIcon(iconName) {
+function getSkillIcon(iconName, isSelected = false) {
+  const iconClass = isSelected
+    ? 'w-5 h-5 text-white'
+    : 'w-5 h-5 text-emerald-500 dark:text-emerald-400 group-hover:text-emerald-400';
+
   switch (iconName) {
     case 'smartphone':
-      return <Smartphone className="w-5 h-5 text-emerald-500" />;
+      return <Smartphone className={iconClass} />;
     case 'layout':
-      return <Layout className="w-5 h-5 text-cyan-500" />;
+      return <Layout className={iconClass} />;
     case 'terminal':
-      return <Terminal className="w-5 h-5 text-emerald-500" />;
+      return <Terminal className={iconClass} />;
     case 'database':
-      return <Database className="w-5 h-5 text-emerald-500" />;
+      return <Database className={iconClass} />;
     case 'cloud':
-      return <Cloud className="w-5 h-5 text-cyan-500" />;
+      return <Cloud className={iconClass} />;
     case 'cpu':
-      return <Cpu className="w-5 h-5 text-cyan-500" />;
+      return <Cpu className={iconClass} />;
     case 'globe':
-      return <Globe className="w-5 h-5 text-emerald-500" />;
+      return <Globe className={iconClass} />;
     case 'briefcase':
-      return <Briefcase className="w-5 h-5 text-emerald-500" />;
+      return <Briefcase className={iconClass} />;
     case 'code':
     default:
-      return <Code2 className="w-5 h-5 text-cyan-500" />;
+      return <Code2 className={iconClass} />;
   }
 }
 
@@ -217,92 +222,97 @@ export function Skills() {
   const { skills, projects } = portfolioData;
   const shouldReduceMotion = useReducedMotion();
 
-  // Navigation stations
-  const categories = ['All Stations', 'Mobile', 'Frontend', 'Backend', 'Database & Cloud', 'Tools & Methods'];
-  const [activeCategory, setActiveCategory] = useState('All Stations');
-  const [selectedSkillName, setSelectedSkillName] = useState(skills[1]?.name || 'React Native');
-  const [viewMode, setViewMode] = useState('hud'); // 'hud' or 'matrix'
-  const [searchQuery, setSearchQuery] = useState('');
+  // Selected skill in the circular radar
+  const [selectedSkillName, setSelectedSkillName] = useState('React Native');
+  const [activeCategory, setActiveCategory] = useState('All Circles');
+  const [isRotating, setIsRotating] = useState(true);
+  const [isHoveringWheel, setIsHoveringWheel] = useState(false);
 
-  // Filter skills by category and search
-  const filteredSkills = useMemo(() => {
-    return skills.filter((skill) => {
-      const matchesCategory =
-        activeCategory === 'All Stations' || skill.category === activeCategory;
-      const matchesSearch =
-        searchQuery === '' ||
-        skill.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        skill.details.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-  }, [skills, activeCategory, searchQuery]);
+  const categories = ['All Circles', 'Mobile', 'Frontend', 'Backend', 'Database & Cloud', 'Tools & Methods'];
 
-  // Active selected skill object
-  const activeSkill = useMemo(() => {
+  // Partition skills for circular orbital tracks
+  const { innerOrbitSkills, outerOrbitSkills, activeOrbitList } = useMemo(() => {
+    if (activeCategory === 'All Circles') {
+      // Core 6 flagship skills on the inner orbit
+      const inner = skills.filter((s) =>
+        ['React Native', 'Kotlin', 'React', 'Next.js', 'Java & Spring Boot', 'Node.js'].includes(s.name)
+      );
+      // Ecosystem 8 skills on the outer orbit
+      const outer = skills.filter((s) =>
+        ['TypeScript', 'Tailwind CSS', 'Dart / Flutter', 'MongoDB (MERN)', 'MySQL / SQL', 'Supabase & Firebase', 'Python', 'Git & GitHub'].includes(s.name)
+      );
+      return { innerOrbitSkills: inner, outerOrbitSkills: outer, activeOrbitList: skills };
+    } else {
+      const filtered = skills.filter((s) => s.category === activeCategory);
+      return { innerOrbitSkills: filtered, outerOrbitSkills: [], activeOrbitList: filtered };
+    }
+  }, [skills, activeCategory]);
+
+  // Selected skill data
+  const currentSkill = useMemo(() => {
     return (
       skills.find((s) => s.name === selectedSkillName) ||
-      filteredSkills[0] ||
+      activeOrbitList[0] ||
       skills[0]
     );
-  }, [skills, selectedSkillName, filteredSkills]);
+  }, [skills, selectedSkillName, activeOrbitList]);
 
-  // Architecture telemetry details for the active skill
+  // Telemetry details
   const telemetry = useMemo(() => {
     return (
-      ARCHITECTURE_METRICS[activeSkill.name] || {
-        architecture: `${activeSkill.name} Technical Architecture & System Integration`,
+      ARCHITECTURE_METRICS[currentSkill.name] || {
+        architecture: `${currentSkill.name} Technical Architecture & System Integration`,
         competencies: [
-          `${activeSkill.level} proficiency and design pattern compliance`,
+          `${currentSkill.level} proficiency and design pattern compliance`,
           'Structured modular organization and testing protocols',
           'Production debugging, performance audits, and optimization',
           'Seamless integration across modern web & mobile applications'
         ],
-        status: `${activeSkill.level.toUpperCase()} ARCHITECTURE COMPATIBLE`,
+        status: `${currentSkill.level.toUpperCase()} ARCHITECTURE COMPATIBLE`,
         proof: []
       }
     );
-  }, [activeSkill]);
+  }, [currentSkill]);
 
-  // Calculate circular dial attributes
-  const proficiencyScore = PROFICIENCY_MAP[activeSkill.level] || 85;
-  const radius = 54;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (proficiencyScore / 100) * circumference;
-
-  // Real projects associated with this skill
+  // Related projects built with this technology
   const relatedProjects = useMemo(() => {
     return projects.filter((p) =>
       p.tags.some(
         (t) =>
-          t.toLowerCase().includes(activeSkill.name.toLowerCase()) ||
-          activeSkill.name.toLowerCase().includes(t.toLowerCase())
+          t.toLowerCase().includes(currentSkill.name.toLowerCase()) ||
+          currentSkill.name.toLowerCase().includes(t.toLowerCase())
       )
     );
-  }, [projects, activeSkill]);
+  }, [projects, currentSkill]);
+
+  const score = PROFICIENCY_MAP[currentSkill.level] || 85;
+  const radius = 50;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (score / 100) * circumference;
 
   return (
     <section
       id="skills"
       className="py-24 sm:py-36 px-4 sm:px-8 relative overflow-hidden bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors"
-      aria-label="Technical Skills and Architecture Matrix"
+      aria-label="Interactive Circular Skills Radar"
     >
-      {/* Background Decorative Grid Traces */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.04]">
+      {/* Background Subtle Radar Grid */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]">
         <div className="absolute inset-0 animate-grid" />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10 space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-[0.3em] mb-3"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-[0.3em] mb-3"
             >
-              <Radio size={14} className="animate-pulse text-emerald-500" />
-              <span>Engineering Telemetry</span>
+              <Compass size={14} className="text-emerald-500 animate-spin" style={{ animationDuration: '10s' }} />
+              <span>360° Circular Orbital Radar</span>
             </motion.div>
 
             <motion.h2
@@ -311,41 +321,34 @@ export function Skills() {
               viewport={{ once: true }}
               className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight uppercase text-slate-950 dark:text-white"
             >
-              Technical <span className="text-emerald-500 italic">Arsenal</span> & Systems<span className="text-emerald-500">.</span>
+              Interactive <span className="text-emerald-500 italic">Skill Circle</span> & Orbit<span className="text-emerald-500">.</span>
             </motion.h2>
           </div>
 
-          {/* Mode Switcher: HUD Cockpit vs Matrix Grid */}
+          {/* Radar Rotation Toggle & Help text */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center bg-slate-200/80 dark:bg-white/5 p-1 rounded-2xl border border-slate-300 dark:border-white/10 shadow-inner">
-              <button
-                type="button"
-                onClick={() => setViewMode('hud')}
-                className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
-                  viewMode === 'hud'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-                }`}
-              >
-                <Sliders size={14} /> HUD Cockpit
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('matrix')}
-                className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
-                  viewMode === 'matrix'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-                }`}
-              >
-                <Maximize2 size={14} /> All Matrix
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsRotating(!isRotating)}
+              className="px-4 py-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center gap-2 shadow-sm transition-all"
+            >
+              {isRotating ? (
+                <>
+                  <Pause size={14} className="text-emerald-500" />
+                  <span>Pause Orbit</span>
+                </>
+              ) : (
+                <>
+                  <Play size={14} className="text-emerald-500" />
+                  <span>Orbit Constellation</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Station Navigation Controller */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10 overflow-x-auto pb-2 scrollbar-none">
+        {/* Orbit Filter Strip */}
+        <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -353,7 +356,7 @@ export function Skills() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border ${
+                className={`px-4 sm:px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border ${
                   isActive
                     ? 'bg-slate-950 text-white dark:bg-emerald-600 dark:text-white border-transparent shadow-lg shadow-black/10 dark:shadow-emerald-900/30'
                     : 'bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40 hover:text-slate-950 dark:hover:text-white shadow-sm'
@@ -365,320 +368,352 @@ export function Skills() {
           })}
         </div>
 
-        {/* VIEW MODE 1: INTERACTIVE HUD COCKPIT */}
-        {viewMode === 'hud' && (
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Interactive Technical Modules Array */}
-            <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 px-1 mb-2">
-                <span>Select Architecture Node</span>
-                <span>{filteredSkills.length} Technologies Indexed</span>
-              </div>
+        {/* Main 2-Column Layout: Left Circular Radar Wheel / Right Live Telemetry Card */}
+        <div className="grid lg:grid-cols-12 gap-10 sm:gap-14 items-center">
+          {/* ========================================================== */}
+          {/* LEFT: THE INTERACTIVE CIRCULAR ORBITAL RADAR (7 COLS)     */}
+          {/* ========================================================== */}
+          <div className="lg:col-span-7 flex justify-center items-center relative py-6">
+            <div
+              className="relative w-full max-w-[440px] sm:max-w-[560px] aspect-square flex items-center justify-center select-none"
+              onMouseEnter={() => setIsHoveringWheel(true)}
+              onMouseLeave={() => setIsHoveringWheel(false)}
+            >
+              {/* Radar Grid Circles (Background Tracks) */}
+              <div className="absolute inset-0 rounded-full border border-slate-300/80 dark:border-white/10 pointer-events-none" />
+              <div className="absolute inset-[15%] rounded-full border border-dashed border-slate-300 dark:border-white/15 pointer-events-none" />
+              <div className="absolute inset-[30%] rounded-full border border-slate-300/80 dark:border-white/10 pointer-events-none" />
 
-              <div className="grid sm:grid-cols-2 gap-3.5">
-                {filteredSkills.map((skill) => {
-                  const isSelected = skill.name === activeSkill.name;
-                  const score = PROFICIENCY_MAP[skill.level] || 85;
+              {/* Radar Crosshairs */}
+              <div className="absolute left-0 right-0 top-1/2 h-px bg-slate-200 dark:bg-white/5 pointer-events-none" />
+              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-slate-200 dark:bg-white/5 pointer-events-none" />
+
+              {/* Radar Angle Markings */}
+              <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] font-mono text-slate-400">000°</span>
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-mono text-slate-400">090°</span>
+              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[9px] font-mono text-slate-400">180°</span>
+              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-mono text-slate-400">270°</span>
+
+              {/* Sweeping Radar Sonar Beam */}
+              <motion.div
+                animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-[6%] rounded-full pointer-events-none opacity-40 dark:opacity-60"
+                style={{
+                  background: 'conic-gradient(from 0deg at 50% 50%, rgba(16, 185, 129, 0.25) 0deg, rgba(16, 185, 129, 0.05) 60deg, transparent 90deg, transparent 360deg)'
+                }}
+              />
+
+              {/* REVOLVING ORBITAL CONTAINER */}
+              <motion.div
+                animate={
+                  isRotating && !isHoveringWheel && !shouldReduceMotion
+                    ? { rotate: 360 }
+                    : undefined
+                }
+                transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-0 w-full h-full pointer-events-auto will-change-transform"
+              >
+                {/* 1. OUTER ORBIT NODES (Radius 42%) */}
+                {outerOrbitSkills.map((skill, idx) => {
+                  const count = outerOrbitSkills.length;
+                  const angle = (idx / count) * 2 * Math.PI - Math.PI / 2;
+                  const x = 50 + 42 * Math.cos(angle);
+                  const y = 50 + 42 * Math.sin(angle);
+                  const isSelected = skill.name === currentSkill.name;
 
                   return (
-                    <motion.div
+                    <div
                       key={skill.name}
-                      layout
-                      onClick={() => setSelectedSkillName(skill.name)}
-                      className={`cursor-pointer p-4 sm:p-5 rounded-2xl border transition-all relative overflow-hidden group flex flex-col justify-between ${
-                        isSelected
-                          ? 'glass-card bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500 shadow-xl shadow-emerald-900/10 ring-1 ring-emerald-500'
-                          : 'glass-card bg-white/90 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 hover:border-emerald-500/40 hover:bg-slate-100 dark:hover:bg-white/[0.06] shadow-sm'
-                      }`}
+                      style={{
+                        position: 'absolute',
+                        left: `${x}%`,
+                        top: `${y}%`,
+                        transform: 'translate(-50%, -50%)',
+                      }}
+                      className="z-20"
                     >
-                      {/* Active indicator bar */}
-                      {isSelected && (
-                        <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-emerald-500" />
-                      )}
-
-                      <div className="flex items-start justify-between gap-3 mb-3">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all ${
+                      {/* Counter-rotate child node to keep icon & text upright */}
+                      <motion.div
+                        animate={
+                          isRotating && !isHoveringWheel && !shouldReduceMotion
+                            ? { rotate: -360 }
+                            : undefined
+                        }
+                        transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSkillName(skill.name)}
+                          className={`group relative p-2.5 sm:p-3 rounded-2xl border transition-all flex items-center justify-center ${
                             isSelected
-                              ? 'bg-emerald-500 text-white border-emerald-400 shadow-md'
-                              : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 group-hover:scale-105'
-                          }`}>
-                            {getSkillIcon(skill.iconName)}
-                          </div>
-                          <div>
-                            <h3 className={`text-base font-black uppercase tracking-tight transition-colors ${
-                              isSelected
-                                ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400'
-                            }`}>
-                              {skill.name}
-                            </h3>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                              {skill.category}
-                            </span>
-                          </div>
-                        </div>
+                              ? 'bg-emerald-600 text-white border-emerald-400 shadow-xl shadow-emerald-900/40 scale-110 ring-2 ring-emerald-400'
+                              : 'bg-white/95 dark:bg-[#020617]/95 border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-200 hover:border-emerald-500 hover:scale-105 shadow-md'
+                          }`}
+                          title={`${skill.name} (${skill.level})`}
+                          aria-label={`Select ${skill.name}`}
+                        >
+                          {getSkillIcon(skill.iconName, isSelected)}
 
-                        <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
-                          skill.level === 'Expert'
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                            : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30'
-                        }`}>
-                          {skill.level}
-                        </span>
-                      </div>
-
-                      {/* Mini proficiency bar */}
-                      <div className="space-y-1 pt-2 border-t border-slate-200/80 dark:border-white/5">
-                        <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                          <span>CALIBRATION</span>
-                          <span className="font-bold text-slate-700 dark:text-slate-300">{score}%</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${score}%` }}
-                            transition={{ duration: 0.6, ease: 'easeOut' }}
-                            className={`h-full rounded-full ${
+                          {/* Skill Name Floating Tag */}
+                          <span
+                            className={`hidden sm:block absolute -bottom-5 whitespace-nowrap text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md transition-colors ${
                               isSelected
-                                ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]'
-                                : 'bg-slate-400 dark:bg-slate-500'
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-slate-900 text-white dark:bg-white dark:text-black opacity-80 group-hover:opacity-100'
                             }`}
-                          />
-                        </div>
-                      </div>
-                    </motion.div>
+                          >
+                            {skill.name}
+                          </span>
+                        </button>
+                      </motion.div>
+                    </div>
                   );
                 })}
+
+                {/* 2. INNER ORBIT NODES (Radius 27%) */}
+                {innerOrbitSkills.map((skill, idx) => {
+                  const count = innerOrbitSkills.length;
+                  const angle = (idx / count) * 2 * Math.PI - Math.PI / 4;
+                  const x = 50 + 27 * Math.cos(angle);
+                  const y = 50 + 27 * Math.sin(angle);
+                  const isSelected = skill.name === currentSkill.name;
+
+                  return (
+                    <div
+                      key={skill.name}
+                      style={{
+                        position: 'absolute',
+                        left: `${x}%`,
+                        top: `${y}%`,
+                        transform: 'translate(-50%, -50%)',
+                      }}
+                      className="z-30"
+                    >
+                      {/* Counter-rotate child node to keep icon & text upright */}
+                      <motion.div
+                        animate={
+                          isRotating && !isHoveringWheel && !shouldReduceMotion
+                            ? { rotate: -360 }
+                            : undefined
+                        }
+                        transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSkillName(skill.name)}
+                          className={`group relative p-2.5 sm:p-3.5 rounded-2xl border transition-all flex items-center justify-center ${
+                            isSelected
+                              ? 'bg-emerald-600 text-white border-emerald-400 shadow-xl shadow-emerald-900/40 scale-115 ring-2 ring-emerald-400'
+                              : 'bg-white/95 dark:bg-[#020617]/95 border-slate-300 dark:border-white/20 text-slate-800 dark:text-slate-200 hover:border-emerald-500 hover:scale-105 shadow-md'
+                          }`}
+                          title={`${skill.name} (${skill.level})`}
+                          aria-label={`Select ${skill.name}`}
+                        >
+                          {getSkillIcon(skill.iconName, isSelected)}
+
+                          {/* Skill Name Floating Tag */}
+                          <span
+                            className={`hidden sm:block absolute -bottom-5 whitespace-nowrap text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md transition-colors ${
+                              isSelected
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-slate-900 text-white dark:bg-white dark:text-black opacity-80 group-hover:opacity-100'
+                            }`}
+                          >
+                            {skill.name}
+                          </span>
+                        </button>
+                      </motion.div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              {/* ========================================================== */}
+              {/* THE CENTRAL NUCLEUS: CURRENT FOCAL LOCK DISPLAY            */}
+              {/* ========================================================== */}
+              <div className="relative z-40 w-36 h-36 sm:w-44 sm:h-44 rounded-full glass-card bg-white/95 dark:bg-[#020617]/95 border-2 border-emerald-500 shadow-2xl flex flex-col items-center justify-center text-center p-3 select-none">
+                {/* Glowing radial halo */}
+                <div className="absolute inset-0 rounded-full bg-emerald-500/15 blur-xl pointer-events-none" />
+
+                {/* SVG Progress Gauge */}
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <svg className="w-full h-full transform -rotate-90 p-1.5" viewBox="0 0 120 120">
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r={radius}
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      fill="transparent"
+                      className="text-slate-200 dark:text-white/10"
+                    />
+                    <motion.circle
+                      cx="60"
+                      cy="60"
+                      r={radius}
+                      stroke="#10b981"
+                      strokeWidth="6"
+                      strokeDasharray={circumference}
+                      strokeLinecap="round"
+                      fill="transparent"
+                      initial={{ strokeDashoffset: circumference }}
+                      animate={{ strokeDashoffset }}
+                      transition={{ duration: 0.7, ease: 'easeOut' }}
+                    />
+                  </svg>
+
+                  {/* Nucleus Content */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-2">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-1">
+                      {getSkillIcon(currentSkill.iconName)}
+                    </div>
+                    <span className="text-xs sm:text-sm font-black uppercase tracking-tight text-slate-950 dark:text-white leading-tight truncate max-w-[110px]">
+                      {currentSkill.name}
+                    </span>
+                    <span className="text-lg sm:text-xl font-black italic text-emerald-600 dark:text-emerald-400">
+                      {score}%
+                    </span>
+                    <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-slate-500">
+                      {currentSkill.level}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
-
-            {/* Right Column: Live Telemetry Inspector HUD */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSkill.name}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#030617]/90 shadow-2xl relative overflow-hidden"
-                >
-                  {/* Glowing ambient halo behind the telemetry dial */}
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-                  {/* Top HUD Banner */}
-                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4 mb-6">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-                        TELEMETRY {'//'} {activeSkill.name.toUpperCase()}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-500">
-                      ID: SKL-{activeSkill.name.slice(0, 3).toUpperCase()}
-                    </span>
-                  </div>
-
-                  {/* Center Radar Dial & Main Summary */}
-                  <div className="flex flex-col sm:flex-row items-center gap-6 mb-6">
-                    {/* SVG Radial Gauge */}
-                    <div className="relative w-32 h-32 flex items-center justify-center shrink-0">
-                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 128 128">
-                        {/* Background track circle */}
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r={radius}
-                          stroke="currentColor"
-                          strokeWidth="8"
-                          fill="transparent"
-                          className="text-slate-200 dark:text-white/10"
-                        />
-                        {/* Animated progress circle */}
-                        <motion.circle
-                          cx="64"
-                          cy="64"
-                          r={radius}
-                          stroke="#10b981"
-                          strokeWidth="8"
-                          strokeDasharray={circumference}
-                          strokeLinecap="round"
-                          fill="transparent"
-                          initial={{ strokeDashoffset: circumference }}
-                          animate={{ strokeDashoffset }}
-                          transition={{ duration: 0.8, ease: 'easeOut' }}
-                        />
-                      </svg>
-                      {/* Inner Score Label */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className="text-2xl font-black italic text-slate-900 dark:text-white">
-                          {proficiencyScore}%
-                        </span>
-                        <span className="text-[9px] font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">
-                          {activeSkill.level}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Skill Meta & Description */}
-                    <div className="space-y-2 text-center sm:text-left">
-                      <div className="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                        {telemetry.status}
-                      </div>
-                      <h4 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                        {activeSkill.name}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed">
-                        {activeSkill.details}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Architecture & Engineering Competencies */}
-                  <div className="space-y-3 pt-6 border-t border-slate-200 dark:border-white/10 mb-6">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 block">
-                      Architectural Competencies & Capabilities
-                    </span>
-                    <ul className="space-y-2">
-                      {telemetry.competencies.map((comp, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
-                        >
-                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{comp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Production Proof-of-Work: Real Applications Built */}
-                  <div className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                        Production Proof-of-Work
-                      </span>
-                      <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-                        VERIFIED IN PRODUCTION
-                      </span>
-                    </div>
-
-                    {relatedProjects.length > 0 ? (
-                      <div className="space-y-2">
-                        {relatedProjects.slice(0, 2).map((proj) => (
-                          <div
-                            key={proj.slug}
-                            className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-between group hover:border-emerald-500/40 transition-colors"
-                          >
-                            <div className="min-w-0 pr-3">
-                              <p className="text-xs font-black uppercase tracking-tight text-slate-900 dark:text-white truncate">
-                                {proj.title}
-                              </p>
-                              <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                                {proj.category} • {proj.tags.slice(0, 3).join(', ')}
-                              </p>
-                            </div>
-                            <a
-                              href={`#projects`}
-                              className="shrink-0 p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-all"
-                              aria-label={`View ${proj.title}`}
-                            >
-                              <ExternalLink size={14} />
-                            </a>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-600 dark:text-slate-400 font-light flex items-center gap-2">
-                        <Sparkles size={14} className="text-emerald-500 shrink-0" />
-                        <span>Core foundational framework integrated into Dineth&apos;s active technical workflow.</span>
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
           </div>
-        )}
 
-        {/* VIEW MODE 2: ALL ARSENAL MATRIX GRID (Alternative Layout) */}
-        {viewMode === 'matrix' && (
-          <div className="space-y-6">
-            {/* Search filter in matrix view */}
-            <div className="relative max-w-md">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter technical stack (e.g. Next.js, Kotlin, MongoDB)..."
-                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition-colors shadow-sm"
-              />
-            </div>
+          {/* ========================================================== */}
+          {/* RIGHT: SATELLITE TELEMETRY & PROOF-OF-WORK READOUT (5 COLS)*/}
+          {/* ========================================================== */}
+          <div className="lg:col-span-5 space-y-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSkill.name}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                className="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#030617]/90 shadow-2xl space-y-6"
+              >
+                {/* Card Header */}
+                <div className="border-b border-slate-200 dark:border-white/10 pb-4">
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                      ORBIT LOCK // {currentSkill.category}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-slate-400">
+                      SCORE: {score}/100
+                    </span>
+                  </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredSkills.map((skill, idx) => {
-                const score = PROFICIENCY_MAP[skill.level] || 85;
-                const specificTelemetry = ARCHITECTURE_METRICS[skill.name];
+                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-950 dark:text-white">
+                    {currentSkill.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed mt-2">
+                    {currentSkill.details}
+                  </p>
+                </div>
 
-                return (
-                  <motion.div
-                    key={skill.name}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.04 }}
-                    className="glass-card p-6 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-white/[0.03] shadow-lg flex flex-col justify-between group hover:border-emerald-500/40 transition-all"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
-                          {getSkillIcon(skill.iconName)}
-                        </div>
-                        <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${
-                          skill.level === 'Expert'
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                            : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30'
-                        }`}>
-                          {skill.level} ({score}%)
-                        </span>
-                      </div>
+                {/* Architecture & Engineering Competencies */}
+                <div className="space-y-3">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 block">
+                    Core Architectural Competencies
+                  </span>
+                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 mb-3">
+                    <p className="text-xs font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">
+                      ⚡ {telemetry.architecture}
+                    </p>
+                  </div>
 
-                      <h3 className="text-xl font-black uppercase tracking-tight text-slate-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2">
-                        {skill.name}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 font-light leading-relaxed mb-4">
-                        {skill.details}
-                      </p>
+                  <ul className="space-y-2">
+                    {telemetry.competencies.map((comp, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
+                      >
+                        <CheckCircle2 size={15} className="text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{comp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                      {specificTelemetry && (
-                        <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/5 mb-4">
-                          <p className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold uppercase">
-                            {specificTelemetry.architecture}
-                          </p>
-                        </div>
-                      )}
-                    </div>
+                {/* Verified Production Proof-of-Work */}
+                <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Production Proof-of-Work
+                    </span>
+                    <span className="text-[9px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      REAL APPS
+                    </span>
+                  </div>
 
-                    <div className="pt-4 border-t border-slate-200 dark:border-white/5 space-y-2">
-                      <div className="flex justify-between text-[10px] font-mono text-slate-500">
-                        <span>PROFICIENCY SCORE</span>
-                        <span className="font-bold text-slate-900 dark:text-white">{score}%</span>
-                      </div>
-                      <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                  {relatedProjects.length > 0 ? (
+                    <div className="space-y-2">
+                      {relatedProjects.slice(0, 2).map((proj) => (
                         <div
-                          style={{ width: `${score}%` }}
-                          className="h-full bg-emerald-500 rounded-full"
-                        />
-                      </div>
+                          key={proj.slug}
+                          className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-between group hover:border-emerald-500/40 transition-colors"
+                        >
+                          <div className="min-w-0 pr-3">
+                            <p className="text-xs font-black uppercase tracking-tight text-slate-900 dark:text-white truncate">
+                              {proj.title}
+                            </p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                              {proj.category} • {proj.tags.slice(0, 3).join(', ')}
+                            </p>
+                          </div>
+                          <a
+                            href="#projects"
+                            className="shrink-0 p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-all"
+                            aria-label={`View ${proj.title}`}
+                          >
+                            <ExternalLink size={14} />
+                          </a>
+                        </div>
+                      ))}
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+                  ) : (
+                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-600 dark:text-slate-400 font-light flex items-center gap-2">
+                      <Sparkles size={14} className="text-emerald-500 shrink-0" />
+                      <span>Foundational technical competency leveraged across full-stack production environments.</span>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
-        )}
+        </div>
+
+        {/* Quick Selection Satellite Strip for Mobile/Touch users */}
+        <div className="pt-6 border-t border-slate-200 dark:border-white/10">
+          <div className="flex items-center justify-between mb-3 text-xs font-mono text-slate-500 px-1">
+            <span>DIRECT RADAR ACCESS</span>
+            <span>CLICK TO FOCUS</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {skills.map((skill) => {
+              const isSelected = skill.name === currentSkill.name;
+              return (
+                <button
+                  key={skill.name}
+                  type="button"
+                  onClick={() => setSelectedSkillName(skill.name)}
+                  className={`px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all border flex items-center gap-1.5 ${
+                    isSelected
+                      ? 'bg-emerald-600 text-white border-transparent shadow-md'
+                      : 'bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  {skill.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
