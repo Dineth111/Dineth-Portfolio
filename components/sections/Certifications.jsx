@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, ExternalLink, X, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { Reveal, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 
 export function Certifications() {
   const { certifications = [] } = portfolioData;
-  const reduce = useReducedMotion();
 
   const categories = [
     'All',
@@ -53,7 +52,7 @@ export function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line bg-surface/45"
+      className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line"
       aria-label="Certifications and Verified Credentials"
     >
       <div className="max-w-5xl mx-auto space-y-10">
@@ -93,7 +92,7 @@ export function Certifications() {
                 {isActive && (
                   <motion.span
                     layoutId="cert-filter-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     className="absolute inset-0 rounded-[5px] bg-ink -z-0"
                   />
                 )}
@@ -108,7 +107,7 @@ export function Certifications() {
           })}
         </div>
 
-        {/* Credential Ledger */}
+        {/* Animated Credential Ledger */}
         <div className="border-t border-line divide-y divide-line">
           <AnimatePresence mode="popLayout">
             {filteredCerts.map((cert, idx) => {
@@ -117,12 +116,13 @@ export function Certifications() {
               return (
                 <motion.article
                   key={cert.id}
-                  layout={!reduce}
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.3, delay: Math.min(idx * 0.025, 0.2), ease: EDITORIAL_EASE }}
-                  className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center group"
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25), ease: EDITORIAL_EASE }}
+                  className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center group hover:bg-surface/40 px-2 -mx-2 rounded-lg transition-colors"
                 >
                   {/* Date & Category */}
                   <div className="md:col-span-3 space-y-0.5">
@@ -193,7 +193,7 @@ export function Certifications() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6"
             onClick={() => setPreviewCert(null)}
             role="dialog"
@@ -201,9 +201,9 @@ export function Certifications() {
             aria-label={previewCert.title}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              initial={{ opacity: 0, scale: 0.95, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-5xl h-[88vh] rounded-xl overflow-hidden bg-paper border border-line shadow-2xl flex flex-col"

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Mail,
   Copy,
@@ -16,10 +16,10 @@ import {
 import { portfolioData } from '@/data/portfolio';
 import { contactFormSchema } from '@/lib/validation';
 import { Reveal } from '@/components/MotionPrimitives';
+import { MagneticButton } from '@/components/MagneticButton';
 
 export function Contact() {
   const { personal } = portfolioData;
-  const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -97,7 +97,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line"
+      className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line bg-surface/35"
       aria-label="Contact"
     >
       <div className="max-w-5xl mx-auto">
@@ -133,7 +133,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="px-2.5 py-1.5 rounded-md border border-line hover:border-line-strong bg-surface/60 text-xs font-mono text-ink-secondary hover:text-ink inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  className="px-2.5 py-1.5 rounded-md border border-line hover:border-line-strong bg-paper text-xs font-mono text-ink-secondary hover:text-ink inline-flex items-center gap-1.5 shrink-0 transition-colors"
                   aria-label="Copy email address"
                 >
                   {copiedEmail ? (
@@ -213,7 +213,7 @@ export function Contact() {
           </Reveal>
 
           {/* Right: Clean Bordered Form */}
-          <Reveal delay={0.1} className="lg:col-span-7 p-6 sm:p-8 rounded-xl border border-line bg-surface/50 shadow-sm">
+          <Reveal delay={0.12} className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-line bg-paper shadow-sm">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
               {/* Spam Honeypot */}
               <input
@@ -300,16 +300,14 @@ export function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <motion.button
-                  whileHover={reduce ? undefined : { y: -1 }}
-                  whileTap={reduce ? undefined : { scale: 0.98 }}
+                <MagneticButton
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white disabled:opacity-60 text-sm font-medium transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white disabled:opacity-60 text-sm font-medium transition-colors shadow-sm"
                 >
                   {isSubmitting ? 'Sending...' : 'Send message'}
                   <Send size={14} />
-                </motion.button>
+                </MagneticButton>
 
                 <div className="flex items-center gap-3 text-xs font-mono text-ink-muted">
                   <a
@@ -334,7 +332,7 @@ export function Contact() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-md border border-line-strong bg-paper text-xs space-y-2"
+                  className="p-4 rounded-md border border-line-strong bg-surface text-xs space-y-2"
                 >
                   <div className="flex items-center gap-2 font-semibold text-ink">
                     <CheckCircle2 size={16} className="text-terracotta shrink-0" />

@@ -2,7 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowRight, Eye } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { ProjectPreview } from '@/components/ProjectPreview';
@@ -11,7 +12,6 @@ import { Reveal, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 
 export function Projects() {
   const { projects } = portfolioData;
-  const reduce = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [modalProject, setModalProject] = useState(null);
 
@@ -43,7 +43,7 @@ export function Projects() {
         <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              01 / Selected Work
+              02 / Selected Work
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl tracking-tight text-ink leading-tight">
               Recent projects &amp; <span className="italic text-terracotta">systems</span>.
@@ -54,10 +54,10 @@ export function Projects() {
           </p>
         </Reveal>
 
-        {/* Part A: Featured Visual Editorial Showcases (5 projects with custom imagery) */}
+        {/* Part A: Featured Visual Editorial Showcases */}
         <div className="space-y-16 sm:space-y-20">
           {featuredProjects.map((project, idx) => (
-            <Reveal key={project.slug} delay={0.05} y={26}>
+            <Reveal key={project.slug} delay={0.05} y={32}>
               <article className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 {/* Editorial Product Photograph */}
                 <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
@@ -142,12 +142,12 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Part B: Interactive Animated Project Directory (All 15 Projects) */}
+        {/* Part B: Complete Visual Project Gallery (ALL 15 Projects with Images!) */}
         <div className="space-y-8 pt-12 border-t border-line">
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1">
               <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
-                Complete Index ({projects.length} builds)
+                Complete Gallery ({projects.length} builds)
               </span>
               <h3 className="font-serif text-2xl sm:text-4xl text-ink">
                 All projects
@@ -174,7 +174,7 @@ export function Projects() {
                     {active && (
                       <motion.span
                         layoutId="project-filter-pill"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                         className="absolute inset-0 rounded-[5px] bg-ink -z-0"
                       />
                     )}
@@ -190,70 +190,93 @@ export function Projects() {
             </div>
           </Reveal>
 
-          {/* Animated Card Grid for All Projects */}
-          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Animated Visual Image Cards for ALL 15 Projects */}
+          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <motion.article
                   key={project.slug}
-                  layout={!reduce}
-                  initial={reduce ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.2), ease: EDITORIAL_EASE }}
-                  whileHover={reduce ? undefined : { y: -4 }}
-                  className="group rounded-xl border border-line hover:border-line-strong bg-elevated/70 hover:bg-elevated p-5 flex flex-col justify-between gap-4 transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:shadow-md"
+                  layout
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.25), ease: EDITORIAL_EASE }}
+                  whileHover={{ y: -6 }}
+                  className="group rounded-xl border border-line hover:border-terracotta/40 bg-elevated/80 hover:bg-elevated overflow-hidden flex flex-col justify-between transition-colors shadow-sm hover:shadow-xl"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
-                      <span className="text-terracotta">{project.category}</span>
-                      <span>{project.year}</span>
+                  {/* Top Project Image Banner */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface border-b border-line">
+                    {project.screenshot && (
+                      <Image
+                        src={project.screenshot}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 340px"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+
+                    {/* Category & Year Badges */}
+                    <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                      <span className="px-2 py-0.5 rounded bg-paper/90 text-ink text-[10px] font-mono backdrop-blur-sm border border-line/60">
+                        {project.category}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono backdrop-blur-sm">
+                        {project.year}
+                      </span>
                     </div>
 
-                    <h4 className="font-serif text-xl sm:text-2xl text-ink group-hover:text-terracotta transition-colors leading-snug">
-                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                    </h4>
-
-                    <p className="text-xs text-ink-secondary leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-3 pt-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[10px] font-mono text-ink-muted bg-surface px-2 py-0.5 rounded border border-line"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-3 border-t border-line flex items-center justify-between text-xs font-mono">
+                    {/* Hover Quick Inspect Trigger */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <button
                         type="button"
                         onClick={() => setModalProject(project)}
-                        className="text-ink-secondary hover:text-terracotta transition-colors inline-flex items-center gap-1"
+                        className="px-3.5 py-1.5 rounded-full bg-paper text-ink hover:bg-terracotta hover:text-white text-xs font-medium shadow-lg inline-flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300"
                       >
-                        <Eye size={12} /> Overview
+                        <Eye size={13} /> Quick view
                       </button>
+                    </div>
+                  </div>
 
-                      <div className="flex items-center gap-3">
+                  {/* Card Body */}
+                  <div className="p-5 flex flex-col justify-between flex-1 gap-4">
+                    <div className="space-y-2">
+                      <h4 className="font-serif text-xl sm:text-2xl text-ink group-hover:text-terracotta transition-colors leading-snug">
+                        <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                      </h4>
+                      <p className="text-xs text-ink-secondary leading-relaxed line-clamp-3">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[10px] font-mono text-ink-muted bg-surface px-2 py-0.5 rounded border border-line"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-3 border-t border-line flex items-center justify-between text-xs font-mono">
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="text-ink hover:text-terracotta transition-colors"
+                          className="text-ink hover:text-terracotta transition-colors inline-flex items-center gap-1"
                         >
-                          Details
+                          Case study <ArrowRight size={12} />
                         </Link>
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 text-ink hover:text-terracotta transition-colors"
+                          className="inline-flex items-center gap-0.5 text-ink-secondary hover:text-terracotta transition-colors"
                         >
-                          Code <ArrowUpRight size={12} />
+                          GitHub <ArrowUpRight size={12} />
                         </a>
                       </div>
                     </div>

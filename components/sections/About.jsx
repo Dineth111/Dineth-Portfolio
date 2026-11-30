@@ -18,7 +18,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line"
+      className="py-20 sm:py-28 px-5 sm:px-8"
       aria-label="About Dineth Sanjula"
     >
       <div className="max-w-5xl mx-auto space-y-14">
@@ -26,7 +26,7 @@ export function About() {
           {/* Left Column */}
           <Reveal className="lg:col-span-4 space-y-2">
             <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              02 / About
+              01 / About
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl tracking-tight text-ink leading-tight">
               Engineering with <span className="italic text-terracotta">structure</span> and care.
@@ -34,7 +34,7 @@ export function About() {
           </Reveal>
 
           {/* Right Column */}
-          <Reveal delay={0.08} className="lg:col-span-8 space-y-8">
+          <Reveal delay={0.1} className="lg:col-span-8 space-y-8">
             <div className="space-y-4 text-[15px] sm:text-base text-ink-secondary leading-[1.75]">
               <p>{personal.bio}</p>
               <p>{personal.bioSecondary}</p>
@@ -58,10 +58,10 @@ export function About() {
 
         {/* Wide Editorial Workspace Photograph with Scroll Parallax */}
         {personal.workspacePhoto && (
-          <Reveal delay={0.1} y={24}>
+          <Reveal delay={0.12} y={30}>
             <figure className="group">
               <div className="p-2 bg-surface border border-line rounded-2xl shadow-sm">
-                <ParallaxImage className="aspect-[16/9] sm:aspect-[21/9] w-full rounded-xl bg-surface" offset={24}>
+                <ParallaxImage className="aspect-[16/9] sm:aspect-[21/9] w-full rounded-xl bg-surface" offset={26}>
                   <Image
                     src={personal.workspacePhoto}
                     alt="Software engineering workspace and architecture notes"

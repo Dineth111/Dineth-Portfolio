@@ -1,22 +1,16 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
-export function Reveal({ children, delay = 0, y = 20, className = '' }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
+export function Reveal({ children, delay = 0, y = 28, x = 0, className = '' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ opacity: 0, y, x }}
+      whileInView={{ opacity: 1, y: 0, x: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.65, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
@@ -26,12 +20,6 @@ export function Reveal({ children, delay = 0, y = 20, className = '' }) {
 }
 
 export function TextMask({ children, delay = 0, className = '' }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <span className={`block ${className}`}>{children}</span>;
-  }
-
   return (
     <span className={`block overflow-hidden ${className}`}>
       <motion.span
@@ -46,9 +34,8 @@ export function TextMask({ children, delay = 0, className = '' }) {
   );
 }
 
-export function ParallaxImage({ children, className = '', offset = 28 }) {
+export function ParallaxImage({ children, className = '', offset = 26 }) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -58,7 +45,7 @@ export function ParallaxImage({ children, className = '', offset = 28 }) {
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        style={reduce ? undefined : { y }}
+        style={{ y }}
         className="w-full h-full scale-[1.08] will-change-transform"
       >
         {children}
@@ -68,20 +55,17 @@ export function ParallaxImage({ children, className = '', offset = 28 }) {
 }
 
 export function ReadingBar() {
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
+    stiffness: 160,
+    damping: 28,
     restDelta: 0.001,
   });
-
-  if (reduce) return null;
 
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-terracotta origin-left z-[60] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-terracotta origin-left z-[60] pointer-events-none"
     />
   );
 }

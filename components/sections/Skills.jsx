@@ -1,13 +1,12 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 import { Reveal, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 
 export function Skills() {
   const { capabilityGroups = [] } = portfolioData;
-  const reduce = useReducedMotion();
 
   return (
     <section
@@ -34,12 +33,12 @@ export function Skills() {
           {capabilityGroups.map((group, idx) => (
             <motion.div
               key={group.title}
-              initial={reduce ? false : { opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: idx * 0.07, ease: EDITORIAL_EASE }}
-              whileHover={reduce ? undefined : { y: -3 }}
-              className="p-5 rounded-xl border border-line bg-paper hover:border-line-strong transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:shadow-md space-y-4"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: EDITORIAL_EASE }}
+              whileHover={{ y: -5 }}
+              className="p-5 rounded-xl border border-line bg-paper hover:border-terracotta/40 transition-colors shadow-sm hover:shadow-lg space-y-4"
             >
               <div className="flex items-center justify-between pb-2.5 border-b border-line">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-ink font-medium">

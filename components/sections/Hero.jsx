@@ -1,94 +1,118 @@
 'use client';
 
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download, Briefcase, Code2 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { TextMask, ParallaxImage, EDITORIAL_EASE } from '@/components/MotionPrimitives';
+import { MagneticButton } from '@/components/MagneticButton';
 
 export function Hero() {
   const { personal } = portfolioData;
-  const reduce = useReducedMotion();
+  const roles = personal.subRoles || [personal.title];
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [roles.length]);
 
   return (
     <section
       id="home"
-      className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 overflow-hidden"
       aria-label="Introduction"
     >
       <div className="max-w-5xl mx-auto space-y-14 sm:space-y-16">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: Editorial Intro */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Status Line */}
+            {/* Animated Status Pill */}
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-              className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-ink-muted"
+              transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-line text-xs font-mono text-ink-secondary"
             >
-              <span className="inline-flex items-center gap-2 text-ink">
-                <span className="w-2 h-2 rounded-full bg-terracotta" />
-                {personal.currentRole} · Raxwo Pvt Ltd
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-terracotta opacity-60" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-terracotta" />
               </span>
-              <span aria-hidden="true">/</span>
-              <span>{personal.location}</span>
+              <span>{personal.currentRole} · Raxwo Pvt Ltd</span>
             </motion.div>
 
             {/* Masked Kinetic Display Heading */}
-            <h1 className="font-serif text-[42px] sm:text-[56px] lg:text-[64px] leading-[1.05] tracking-tight text-ink">
-              <TextMask delay={0.05}>Associate Software</TextMask>
-              <TextMask delay={0.14}>
-                Engineer <span className="italic text-terracotta">&amp; Full-Stack</span>
-              </TextMask>
-              <TextMask delay={0.22}>Builder.</TextMask>
-            </h1>
+            <div>
+              <h1 className="font-serif text-[44px] sm:text-[58px] lg:text-[66px] leading-[1.04] tracking-tight text-ink">
+                <TextMask delay={0.05}>Dineth Sanjula</TextMask>
+                <TextMask delay={0.14}>
+                  <span className="italic text-terracotta">Weerakkody.</span>
+                </TextMask>
+              </h1>
+
+              {/* Animated Cycling Role Ticker */}
+              <div className="h-9 sm:h-11 mt-4 flex items-center gap-2.5 overflow-hidden">
+                <span className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+                  Role //
+                </span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roleIndex}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+                    className="text-base sm:text-xl font-semibold text-terracotta"
+                  >
+                    {roles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </div>
 
             {/* Pitch */}
             <motion.p
-              initial={reduce ? false : { opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.6, delay: 0.25, ease: EDITORIAL_EASE }}
               className="text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-xl"
             >
-              I&apos;m <strong className="font-semibold text-ink">{personal.fullName}</strong>. {personal.pitch}
+              {personal.pitch}
             </motion.p>
 
-            {/* Primary Actions */}
+            {/* Magnetic Primary Actions */}
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.38, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              transition={{ duration: 0.6, delay: 0.34, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-3.5 pt-1"
             >
-              <motion.a
-                whileHover={reduce ? undefined : { y: -2 }}
-                whileTap={reduce ? undefined : { scale: 0.98 }}
+              <MagneticButton
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white text-sm font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white text-sm font-medium transition-colors shadow-sm"
               >
                 Explore work
                 <ArrowDownRight size={16} />
-              </motion.a>
+              </MagneticButton>
 
-              <motion.a
-                whileHover={reduce ? undefined : { y: -2 }}
-                whileTap={reduce ? undefined : { scale: 0.98 }}
+              <MagneticButton
                 href={personal.resumeUrl}
                 download="Dineth_Sanjula_CV.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-line-strong hover:border-ink text-ink text-sm font-medium bg-elevated/60 hover:bg-surface transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-line-strong hover:border-ink text-ink text-sm font-medium bg-elevated/80 hover:bg-surface transition-colors"
               >
-                <Download size={15} />
+                <Download size={15} className="text-terracotta" />
                 Download CV
-              </motion.a>
+              </MagneticButton>
             </motion.div>
 
             {/* Quiet direct links */}
             <motion.div
-              initial={reduce ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.46 }}
+              transition={{ duration: 0.6, delay: 0.44 }}
               className="pt-4 border-t border-line flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-mono text-ink-secondary"
             >
               <a
@@ -116,37 +140,60 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right: Editorial Framed Portrait with Parallax */}
-          <motion.figure
-            initial={reduce ? false : { opacity: 0, scale: 0.96, y: 18 }}
+          {/* Right: Editorial Framed Portrait with Tasteful Floating Cards */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: EDITORIAL_EASE }}
-            className="lg:col-span-5 max-w-[320px] sm:max-w-[360px] lg:max-w-none w-full mx-auto lg:mx-0 group"
+            transition={{ duration: 0.8, delay: 0.16, ease: EDITORIAL_EASE }}
+            className="lg:col-span-5 relative max-w-[320px] sm:max-w-[360px] lg:max-w-none w-full mx-auto lg:mx-0 group"
           >
-            <div className="p-2.5 bg-surface border border-line rounded-2xl shadow-md">
+            <div className="p-2.5 bg-surface border border-line rounded-2xl shadow-lg">
               <ParallaxImage className="aspect-[4/5] w-full rounded-xl bg-surface" offset={16}>
                 <Image
                   src={personal.profilePhoto}
                   alt={personal.fullName}
                   fill
                   priority
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   sizes="(max-width: 1024px) 360px, 420px"
                 />
               </ParallaxImage>
             </div>
-            <figcaption className="mt-3 px-1 flex items-center justify-between text-[11px] font-mono text-ink-muted">
-              <span>Dineth Sanjula Weerakkody</span>
-              <span>BSc (Hons) IT · SLIIT</span>
-            </figcaption>
-          </motion.figure>
+
+            {/* Gentle Floating Editorial Card 1: Current Company */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2.5 rounded-xl bg-paper/95 backdrop-blur-md border border-line shadow-lg flex items-center gap-3"
+            >
+              <div className="w-9 h-9 rounded-lg bg-terracotta text-white flex items-center justify-center shrink-0">
+                <Briefcase size={16} />
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-ink leading-tight">Raxwo Pvt Ltd</div>
+                <div className="text-[10px] font-mono text-ink-muted">Associate SE · ERP</div>
+              </div>
+            </motion.div>
+
+            {/* Gentle Floating Editorial Card 2: Shipped Projects */}
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+              className="absolute -top-3 -right-2 sm:-right-5 px-3.5 py-2 rounded-xl bg-paper/95 backdrop-blur-md border border-line shadow-lg flex items-center gap-2.5"
+            >
+              <Code2 size={15} className="text-terracotta shrink-0" />
+              <div className="text-[11px] font-mono font-medium text-ink">
+                15+ Builds · SLIIT
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
 
-        {/* Grounded Editorial Highlights Bar */}
+        {/* Animated Editorial Highlights Bar */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.65, delay: 0.45, ease: EDITORIAL_EASE }}
           className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-line"
         >
           {personal.highlights.map((stat) => (

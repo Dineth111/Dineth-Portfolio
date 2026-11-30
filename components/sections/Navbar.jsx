@@ -16,8 +16,8 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
-      const sections = ['home', 'projects', 'about', 'experience', 'certifications', 'contact'];
-      const scrollPosition = window.scrollY + 180;
+      const sections = ['home', 'about', 'projects', 'experience', 'certifications', 'contact'];
+      const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -52,7 +52,7 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-paper/90 backdrop-blur-md border-b border-line shadow-[0_1px_12px_rgba(0,0,0,0.03)]'
+            ? 'bg-paper/92 backdrop-blur-md border-b border-line shadow-[0_2px_16px_rgba(0,0,0,0.04)]'
             : 'bg-paper/75 backdrop-blur-sm border-b border-transparent'
         }`}
       >
@@ -66,8 +66,8 @@ export function Navbar() {
             Dineth Sanjula
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+          {/* Desktop Nav (Home · About · Work · Experience · Certifications · Contact) */}
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Main Navigation">
             {navigation.map((link) => {
               const sectionId = link.href.replace('#', '');
               const isActive = activeSection === sectionId;
@@ -84,7 +84,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-line"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-terracotta"
                     />
                   )}
@@ -99,7 +99,7 @@ export function Navbar() {
               href={personal.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-line hover:border-line-strong text-[13px] font-medium text-ink-secondary hover:text-ink bg-surface/50 hover:bg-surface transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-line hover:border-line-strong text-[13px] font-medium text-ink-secondary hover:text-ink bg-surface/60 hover:bg-surface transition-colors"
             >
               Résumé
               <ArrowUpRight size={14} className="text-terracotta" />
@@ -139,7 +139,7 @@ export function Navbar() {
                       key={link.name}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.05, ease: EDITORIAL_EASE }}
                       className={`py-4 font-serif text-3xl flex items-center justify-between transition-colors ${

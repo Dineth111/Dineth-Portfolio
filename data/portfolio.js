@@ -3,6 +3,12 @@ export const portfolioData = {
     name: "Dineth Sanjula",
     fullName: "Dineth Sanjula Weerakkody",
     title: "Associate Software Engineer & Full-Stack Developer",
+    subRoles: [
+      "Associate Software Engineer",
+      "Full-Stack MERN Developer",
+      "Mobile App Builder",
+      "IT Project Coordinator",
+    ],
     tagline:
       "Associate Software Engineer building scalable MERN ERP platforms, cross-platform mobile apps, and AI-powered tools.",
     pitch:
@@ -37,8 +43,9 @@ export const portfolioData = {
   },
 
   navigation: [
-    { name: "Work", href: "#projects" },
+    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
+    { name: "Work", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Certifications", href: "#certifications" },
     { name: "Contact", href: "#contact" },
@@ -206,6 +213,7 @@ export const portfolioData = {
       year: "2025",
       category: "Full-Stack",
       role: "Full-Stack Developer",
+      screenshot: "/images/tournament.jpg",
       description:
         "AI-assisted MERN platform for player registration, automated match scheduling, live scoring, role-based access, and result reporting.",
       longDescription:
@@ -228,6 +236,7 @@ export const portfolioData = {
       year: "2025",
       category: "Full-Stack",
       role: "Full-Stack Developer",
+      screenshot: "/images/campus-hub.jpg",
       description:
         "University student portal unifying library reservations, hostel allocation, student clubs, and academic materials.",
       longDescription:
@@ -250,6 +259,7 @@ export const portfolioData = {
       year: "2025",
       category: "Mobile",
       role: "Android Developer",
+      screenshot: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1200",
       description:
         "Offline-first Kotlin Android app for managing income, expenses, monthly budgets, and visual spending summaries.",
       longDescription:
@@ -272,6 +282,7 @@ export const portfolioData = {
       year: "2025",
       category: "AI & Voice",
       role: "Developer & QA Engineer",
+      screenshot: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=1200",
       description:
         "Phonetic conversion engine and automated test harness mapping romanized Singlish into Sinhala Unicode text.",
       longDescription:
@@ -293,6 +304,7 @@ export const portfolioData = {
       year: "2025",
       category: "Enterprise",
       role: "Full-Stack Developer",
+      screenshot: "https://images.unsplash.com/photo-1464013778555-8e723c2f01f8?auto=format&fit=crop&q=80&w=1200",
       description:
         "National airport web portal prototype featuring flight arrival/departure schedules, terminal guides, and passenger info.",
       longDescription:
@@ -314,6 +326,7 @@ export const portfolioData = {
       year: "2024",
       category: "Enterprise",
       role: "Team Developer",
+      screenshot: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200",
       description:
         "Java Servlets, JSP, and MySQL support-ticket platform with role-based authentication and full inquiry lifecycle tracking.",
       longDescription:
@@ -336,6 +349,7 @@ export const portfolioData = {
       year: "2024",
       category: "Mobile",
       role: "Android Developer",
+      screenshot: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1200",
       description:
         "Kotlin and Firebase Android app supporting live restaurant menus, cart state management, and order status tracking.",
       longDescription:
@@ -358,6 +372,7 @@ export const portfolioData = {
       year: "2024",
       category: "Full-Stack",
       role: "Full-Stack Developer",
+      screenshot: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200",
       description:
         "MERN web dashboard for personal and small-business cash-flow tracking with charts, JWT auth, and CSV exports.",
       longDescription:
@@ -380,6 +395,7 @@ export const portfolioData = {
       year: "2024",
       category: "Full-Stack",
       role: "Full-Stack Developer",
+      screenshot: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200",
       description:
         "MERN and Redux stock monitoring platform with reorder alerts, dispatch logs, and staff productivity tracking.",
       longDescription:
@@ -402,6 +418,7 @@ export const portfolioData = {
       year: "2024",
       category: "AI & Voice",
       role: "Full-Stack Developer",
+      screenshot: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1200",
       description:
         "Web application connecting text prompts to generative image APIs with aspect presets, gallery history, and downloads.",
       longDescription:
