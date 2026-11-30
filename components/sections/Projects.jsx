@@ -442,7 +442,7 @@ export function Projects() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-2">
-                CATALOG ARCHIVE {'//'} 12 SYSTEMS BUILT
+                CATALOG ARCHIVE {'//'} {projects.length} SYSTEMS BUILT
               </span>
               <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-slate-950 dark:text-white">
                 Comprehensive <span className="text-emerald-500 italic">Project Deck</span>
