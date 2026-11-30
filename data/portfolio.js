@@ -474,38 +474,7 @@ export const portfolioData = {
   ],
 
   certifications: [
-    // Academic & Training (6)
-    {
-      id: "sliit-hnd-it",
-      title: "Higher Diploma in Information Technology",
-      issuer: "Sri Lanka Institute of Information Technology (SLIIT)",
-      date: "July 2025",
-      category: "Academic & Training",
-      credentialId: "HDPIT 9315",
-      summary: "Awarded the Higher Diploma in Information Technology upon successful completion of the prescribed academic program at SLIIT.",
-      fileUrl: "/Sliit-Hnd.pdf",
-      featured: true,
-    },
-    {
-      id: "aasl-it-training",
-      title: "Industrial Training – IT Division (Intern Trainee)",
-      issuer: "Airport & Aviation Services (Sri Lanka) (Pvt) Ltd",
-      date: "Oct 2025 – Mar 2026",
-      category: "Academic & Training",
-      summary: "Completed 6-month industrial training in the AASL IT Division covering SRS/FRS documentation, ER diagrams, user manuals, and ERP Leave Management project coordination.",
-      fileUrl: "/Avation Training(IT Devition).pdf",
-      featured: true,
-    },
-    {
-      id: "aasl-hr-training",
-      title: "Industrial Training Certificate – HR & Aviation Academy",
-      issuer: "Airport & Aviation Services (Sri Lanka) (Pvt) Ltd",
-      date: "Oct 2025 – Mar 2026",
-      category: "Academic & Training",
-      summary: "Official HR Division certification for completing 6 months of IT Industrial Training plus 1 week of practical training in Airport Operations.",
-      fileUrl: "/Avation training(HR).pdf",
-      featured: false,
-    },
+    // Academic & Training (3)
     {
       id: "esoft-diploma-it",
       title: "Diploma in IT (International) – DITEC",
@@ -514,7 +483,7 @@ export const portfolioData = {
       category: "Academic & Training",
       summary: "Completed the Pearson Assured International Diploma in Information Technology covering core computing and software fundamentals.",
       fileUrl: "/Esoft Diploma.pdf",
-      featured: false,
+      featured: true,
     },
     {
       id: "cambridge-english-a2",

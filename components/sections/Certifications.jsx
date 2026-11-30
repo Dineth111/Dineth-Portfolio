@@ -116,7 +116,7 @@ export function Certifications() {
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md font-light leading-relaxed">
-            {certifications.length} documented credentials spanning AWS Cloud, Microsoft Azure, AI &amp; Cybersecurity, SLIIT Higher Diploma, and AASL Industrial Training.
+            {certifications.length} documented credentials spanning AWS Cloud, Microsoft Azure, AI &amp; Cybersecurity, and Academic Diplomas.
           </p>
         </div>
 
