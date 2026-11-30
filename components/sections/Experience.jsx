@@ -4,27 +4,24 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Download,
-  Mail,
-  Phone,
   Briefcase,
   Layers,
   GraduationCap,
   MapPin,
   CheckCircle2,
-  UserCheck,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { Reveal, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 import { MagneticButton } from '@/components/MagneticButton';
 
 export function Experience() {
-  const { experiences = [], education = [], references = [], personal } = portfolioData;
+  const { experiences = [], education = [], personal } = portfolioData;
 
   return (
     <section
       id="experience"
       className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line bg-surface/35"
-      aria-label="Experience, Education, and References"
+      aria-label="Experience and Education"
     >
       <div className="max-w-5xl mx-auto space-y-20">
         {/* Top Section: Sticky Left Intro + Animated Vertical Career Timeline */}
@@ -190,60 +187,6 @@ export function Experience() {
                       {edu.institution}
                     </div>
                     <p className="text-xs text-ink-muted leading-relaxed">{edu.summary}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Professional References */}
-        {references.length > 0 && (
-          <div className="space-y-8 pt-12 border-t border-line">
-            <Reveal>
-              <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
-                Referees
-              </span>
-              <h3 className="font-serif text-2xl sm:text-4xl text-ink mt-1">
-                Professional references
-              </h3>
-            </Reveal>
-
-            <div className="grid md:grid-cols-2 gap-5">
-              {references.map((ref, idx) => (
-                <motion.div
-                  key={ref.name}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx * 0.1, ease: EDITORIAL_EASE }}
-                  whileHover={{ y: -4 }}
-                  className="p-6 rounded-2xl border border-line hover:border-terracotta/40 bg-paper shadow-sm hover:shadow-lg transition-all space-y-4"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-terracotta shrink-0">
-                      <UserCheck size={18} />
-                    </div>
-                    <div>
-                      <h4 className="text-base font-semibold text-ink">{ref.name}</h4>
-                      <p className="text-xs text-terracotta font-medium mt-0.5">{ref.role}</p>
-                      <p className="text-xs text-ink-secondary">{ref.organization}</p>
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-line flex flex-wrap gap-2 text-xs font-mono">
-                    <a
-                      href={`mailto:${ref.email}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface hover:bg-terracotta-soft text-ink-secondary hover:text-terracotta transition-colors"
-                    >
-                      <Mail size={12} /> {ref.email}
-                    </a>
-                    <a
-                      href={`tel:${ref.phone.replace(/\s+/g, '')}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface hover:bg-terracotta-soft text-ink-secondary hover:text-terracotta transition-colors"
-                    >
-                      <Phone size={12} /> {ref.phone}
-                    </a>
                   </div>
                 </motion.div>
               ))}

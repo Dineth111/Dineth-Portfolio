@@ -489,22 +489,7 @@ export const portfolioData = {
     },
   ],
 
-  references: [
-    {
-      name: "Eng. Jananath Konara Rathninda",
-      role: "Head of Electronics & Air Navigation Engineering",
-      organization: "Airport & Aviation Services (Sri Lanka)",
-      phone: "+94 76 824 2652",
-      email: "jananath.eane@airport.lk",
-    },
-    {
-      name: "Mr. R.M.S.P. Rathnayake",
-      role: "Retired Additional Secretary",
-      organization: "Ministry of Transport and Civil Aviation",
-      phone: "+94 71 761 6386",
-      email: "susilrathnayake59@gmail.com",
-    },
-  ],
+  references: [],
 
   certifications: [
     // Academic & Training (3)
