@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowDownRight, ArrowUpRight, Download, Briefcase, Code2 } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { TextMask, ParallaxImage, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 import { MagneticButton } from '@/components/MagneticButton';
@@ -140,7 +140,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right: Editorial Framed Portrait with Tasteful Floating Cards */}
+          {/* Right: Editorial Framed Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -159,33 +159,6 @@ export function Hero() {
                 />
               </ParallaxImage>
             </div>
-
-            {/* Gentle Floating Editorial Card 1: Current Company */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2.5 rounded-xl bg-paper/95 backdrop-blur-md border border-line shadow-lg flex items-center gap-3"
-            >
-              <div className="w-9 h-9 rounded-lg bg-terracotta text-white flex items-center justify-center shrink-0">
-                <Briefcase size={16} />
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-ink leading-tight">Raxwo Pvt Ltd</div>
-                <div className="text-[10px] font-mono text-ink-muted">Associate SE · ERP</div>
-              </div>
-            </motion.div>
-
-            {/* Gentle Floating Editorial Card 2: Shipped Projects */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-              className="absolute -top-3 -right-2 sm:-right-5 px-3.5 py-2 rounded-xl bg-paper/95 backdrop-blur-md border border-line shadow-lg flex items-center gap-2.5"
-            >
-              <Code2 size={15} className="text-terracotta shrink-0" />
-              <div className="text-[11px] font-mono font-medium text-ink">
-                15+ Builds · SLIIT
-              </div>
-            </motion.div>
           </motion.div>
         </div>
 
