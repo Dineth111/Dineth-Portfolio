@@ -8,10 +8,14 @@ import {
   Mail,
   Copy,
   Check,
-  ArrowUpRight,
   AlertCircle,
   CheckCircle2,
   Send,
+  Github,
+  Linkedin,
+  MessageCircle,
+  MapPin,
+  Clock,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { contactFormSchema } from '@/lib/validation';
@@ -94,6 +98,13 @@ export function Contact() {
   const inputBase =
     'w-full px-3.5 py-2.5 rounded-md bg-elevated border text-ink text-sm placeholder:text-ink-muted focus:outline-none focus:border-terracotta transition-colors';
 
+  const socialButtons = [
+    { label: 'GitHub', href: personal.github, icon: Github },
+    { label: 'LinkedIn', href: personal.linkedin, icon: Linkedin },
+    { label: 'WhatsApp', href: personal.whatsappUrl, icon: MessageCircle },
+    { label: 'Gmail', href: personal.gmailUrl, icon: Mail },
+  ];
+
   return (
     <section
       id="contact"
@@ -103,7 +114,7 @@ export function Contact() {
       <div className="max-w-5xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left: Direct Channels */}
-          <Reveal className="lg:col-span-5 space-y-8">
+          <Reveal className="lg:col-span-5 space-y-7">
             <div className="space-y-3">
               <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
                 05 / Contact
@@ -116,99 +127,95 @@ export function Contact() {
               </p>
             </div>
 
-            <div className="border-t border-line divide-y divide-line text-sm">
-              {/* Email */}
-              <div className="py-4 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                    Email
+            <div className="space-y-3">
+              {/* Email Card */}
+              <div className="p-4 rounded-xl bg-paper border border-line flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="flex items-center gap-3 min-w-0 group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+                    <Mail size={18} />
                   </div>
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className="font-medium text-ink hover:text-terracotta transition-colors truncate block mt-0.5"
-                  >
-                    {personal.email}
-                  </a>
-                </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                      Email
+                    </div>
+                    <div className="text-sm font-medium text-ink group-hover:text-terracotta transition-colors truncate">
+                      {personal.email}
+                    </div>
+                  </div>
+                </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="px-2.5 py-1.5 rounded-md border border-line hover:border-line-strong bg-paper text-xs font-mono text-ink-secondary hover:text-ink inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  className="p-2 rounded-lg border border-line hover:border-terracotta bg-surface text-ink-secondary hover:text-terracotta transition-colors shrink-0"
                   aria-label="Copy email address"
+                  title="Copy email"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check size={13} className="text-terracotta" /> Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} /> Copy
-                    </>
-                  )}
+                  {copiedEmail ? <Check size={15} className="text-terracotta" /> : <Copy size={15} />}
                 </button>
               </div>
 
-              {/* Phone & WhatsApp */}
-              <div className="py-4 flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                    Phone / WhatsApp
+              {/* WhatsApp Card */}
+              <a
+                href={personal.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-xl bg-paper border border-line hover:border-terracotta/50 flex items-center justify-between gap-3 group transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+                    <MessageCircle size={18} />
                   </div>
-                  <div className="font-medium text-ink mt-0.5">{personal.whatsapp}</div>
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                      WhatsApp Direct
+                    </div>
+                    <div className="text-sm font-medium text-ink group-hover:text-terracotta transition-colors">
+                      {personal.whatsapp}
+                    </div>
+                  </div>
                 </div>
-                <a
-                  href={personal.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-mono text-terracotta hover:underline"
-                >
-                  Message <ArrowUpRight size={13} />
-                </a>
-              </div>
+                <span className="text-xs font-mono text-terracotta">Chat →</span>
+              </a>
 
               {/* Location & Response */}
-              <div className="py-4 grid grid-cols-2 gap-4">
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                    Based in
+              <div className="p-4 rounded-xl bg-paper border border-line grid grid-cols-2 gap-4 text-xs">
+                <div className="flex items-start gap-2.5">
+                  <MapPin size={15} className="text-terracotta shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-[10px] font-mono uppercase text-ink-muted">Based in</div>
+                    <div className="font-medium text-ink mt-0.5">{personal.location}</div>
                   </div>
-                  <div className="text-ink font-medium mt-0.5">{personal.location}</div>
                 </div>
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                    Response
+                <div className="flex items-start gap-2.5">
+                  <Clock size={15} className="text-terracotta shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-[10px] font-mono uppercase text-ink-muted">Response</div>
+                    <div className="font-medium text-ink mt-0.5">{personal.responseTime}</div>
                   </div>
-                  <div className="text-ink font-medium mt-0.5">{personal.responseTime}</div>
                 </div>
               </div>
+            </div>
 
-              {/* Profiles */}
-              <div className="py-4 flex items-center gap-5 text-xs font-mono text-ink-secondary">
-                <a
-                  href={personal.github}
+            {/* Social Icon Row */}
+            <div className="pt-2 flex items-center gap-2.5">
+              {socialButtons.map(({ label, href, icon: Icon }) => (
+                <motion.a
+                  key={label}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
+                  className="w-10 h-10 rounded-xl bg-paper hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors shadow-xs"
+                  aria-label={label}
+                  title={label}
                 >
-                  GitHub <ArrowUpRight size={13} />
-                </a>
-                <a
-                  href={personal.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
-                >
-                  LinkedIn <ArrowUpRight size={13} />
-                </a>
-                <a
-                  href={personal.gmailUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
-                >
-                  Gmail <ArrowUpRight size={13} />
-                </a>
-              </div>
+                  <Icon size={17} />
+                </motion.a>
+              ))}
             </div>
           </Reveal>
 

@@ -3,7 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
+import {
+  ArrowDownRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { TextMask, ParallaxImage, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 import { MagneticButton } from '@/components/MagneticButton';
@@ -19,6 +26,13 @@ export function Hero() {
     }, 3000);
     return () => clearInterval(interval);
   }, [roles.length]);
+
+  const socialLinks = [
+    { label: 'GitHub', href: personal.github, icon: Github, external: true },
+    { label: 'LinkedIn', href: personal.linkedin, icon: Linkedin, external: true },
+    { label: 'WhatsApp', href: personal.whatsappUrl, icon: MessageCircle, external: true },
+    { label: 'Email', href: `mailto:${personal.email}`, icon: Mail, external: false },
+  ];
 
   return (
     <section
@@ -108,35 +122,31 @@ export function Hero() {
               </MagneticButton>
             </motion.div>
 
-            {/* Quiet direct links */}
+            {/* Tactile Social Icon Buttons */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.44 }}
-              className="pt-4 border-t border-line flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-mono text-ink-secondary"
+              className="pt-4 border-t border-line flex items-center gap-3"
             >
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
-              >
-                GitHub <ArrowUpRight size={13} />
-              </a>
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
-              >
-                LinkedIn <ArrowUpRight size={13} />
-              </a>
-              <a
-                href={`mailto:${personal.email}`}
-                className="inline-flex items-center gap-1 hover:text-terracotta transition-colors"
-              >
-                {personal.email}
-              </a>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted mr-1">
+                Connect:
+              </span>
+              {socialLinks.map(({ label, href, icon: Icon, external }) => (
+                <motion.a
+                  key={label}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  className="w-10 h-10 rounded-xl bg-surface hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors shadow-xs"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon size={17} />
+                </motion.a>
+              ))}
             </motion.div>
           </div>
 

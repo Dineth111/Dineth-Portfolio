@@ -2,9 +2,44 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Download, ExternalLink, X, ArrowUpRight } from 'lucide-react';
+import {
+  Award,
+  Cloud,
+  ShieldCheck,
+  GraduationCap,
+  FileText,
+  ExternalLink,
+  Download,
+  Eye,
+  X,
+  Calendar,
+  BadgeCheck,
+} from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { Reveal, EDITORIAL_EASE } from '@/components/MotionPrimitives';
+
+const CATEGORY_META = {
+  'AWS Cloud': {
+    icon: Cloud,
+    badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25',
+    accent: 'text-amber-600 dark:text-amber-400',
+  },
+  'Microsoft Azure': {
+    icon: Cloud,
+    badge: 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/25',
+    accent: 'text-sky-600 dark:text-sky-400',
+  },
+  'AI & Security': {
+    icon: ShieldCheck,
+    badge: 'bg-terracotta-soft text-terracotta border-terracotta/25',
+    accent: 'text-terracotta',
+  },
+  'Academic & Training': {
+    icon: GraduationCap,
+    badge: 'bg-stone-500/10 text-ink-secondary border-line-strong',
+    accent: 'text-ink',
+  },
+};
 
 export function Certifications() {
   const { certifications = [] } = portfolioData;
@@ -55,13 +90,14 @@ export function Certifications() {
       className="py-20 sm:py-28 px-5 sm:px-8 border-t border-line"
       aria-label="Certifications and Verified Credentials"
     >
-      <div className="max-w-5xl mx-auto space-y-10">
+      <div className="max-w-5xl mx-auto space-y-10 sm:space-y-12">
         {/* Heading */}
         <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              04 / Certifications
-            </span>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-muted uppercase tracking-wider">
+              <Award size={14} className="text-terracotta" />
+              <span>04 / Certifications</span>
+            </div>
             <h2 className="font-serif text-3xl sm:text-5xl tracking-tight text-ink leading-tight">
               Verified credentials &amp; <span className="italic text-terracotta">diplomas</span>.
             </h2>
@@ -73,7 +109,7 @@ export function Certifications() {
         </Reveal>
 
         {/* Animated Category Filters */}
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter certifications">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter certifications">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
@@ -83,7 +119,7 @@ export function Certifications() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(cat)}
-                className={`relative px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors border ${
+                className={`relative px-3.5 py-2 rounded-lg text-xs font-medium transition-colors border ${
                   isActive
                     ? 'text-paper border-ink'
                     : 'bg-paper text-ink-secondary border-line hover:border-line-strong hover:text-ink'
@@ -93,12 +129,16 @@ export function Certifications() {
                   <motion.span
                     layoutId="cert-filter-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-[5px] bg-ink -z-0"
+                    className="absolute inset-0 rounded-[7px] bg-ink -z-0"
                   />
                 )}
-                <span className="relative z-10">
-                  {cat}{' '}
-                  <span className={`font-mono text-[11px] ${isActive ? 'opacity-75' : 'text-ink-muted'}`}>
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <span>{cat}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                      isActive ? 'bg-white/20 text-paper' : 'bg-surface text-ink-muted'
+                    }`}
+                  >
                     {counts[cat] || 0}
                   </span>
                 </span>
@@ -107,83 +147,124 @@ export function Certifications() {
           })}
         </div>
 
-        {/* Animated Credential Ledger */}
-        <div className="border-t border-line divide-y divide-line">
+        {/* 3-Column Card Grid (Previous Portfolio Style in Warm Editorial Palette) */}
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredCerts.map((cert, idx) => {
+              const meta = CATEGORY_META[cert.category] || {
+                icon: FileText,
+                badge: 'bg-terracotta-soft text-terracotta border-terracotta/25',
+                accent: 'text-terracotta',
+              };
+              const IconComp = meta.icon;
               const encodedUrl = encodeURI(cert.fileUrl);
 
               return (
                 <motion.article
                   key={cert.id}
                   layout
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.1 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25), ease: EDITORIAL_EASE }}
-                  className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center group hover:bg-surface/40 px-2 -mx-2 rounded-lg transition-colors"
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min(idx * 0.035, 0.25),
+                    ease: EDITORIAL_EASE,
+                  }}
+                  whileHover={{ y: -5 }}
+                  className="group rounded-2xl border border-line hover:border-terracotta/45 bg-elevated/80 hover:bg-elevated p-6 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-5"
                 >
-                  {/* Date & Category */}
-                  <div className="md:col-span-3 space-y-0.5">
-                    <div className="text-xs font-mono text-ink-muted">{cert.date}</div>
-                    <div className="text-[11px] font-mono text-terracotta">{cert.category}</div>
-                  </div>
+                  <div className="space-y-4">
+                    {/* Top Row: Icon + Category Badge + Date */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-surface border border-line flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <IconComp size={20} className={meta.accent} />
+                      </div>
 
-                  {/* Title, Issuer & Summary */}
-                  <div className="md:col-span-6 space-y-1">
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <h3 className="text-[15px] font-semibold text-ink group-hover:text-terracotta transition-colors">
+                      <div className="flex flex-col items-end gap-1">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium border ${meta.badge}`}
+                        >
+                          {cert.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono text-ink-muted">
+                          <Calendar size={11} />
+                          {cert.date}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Title & Issuer */}
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight text-ink group-hover:text-terracotta transition-colors leading-snug mb-1">
                         {cert.title}
                       </h3>
-                      {cert.credentialId && (
-                        <span className="text-[11px] font-mono text-ink-muted">
-                          ({cert.credentialId})
-                        </span>
-                      )}
+                      <p className="text-xs font-medium text-ink-secondary">{cert.issuer}</p>
                     </div>
-                    <div className="text-xs font-medium text-ink-secondary">{cert.issuer}</div>
+
+                    {/* Credential ID Pill */}
+                    {cert.credentialId && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-line text-[10px] font-mono text-ink-secondary">
+                        <BadgeCheck size={12} className="text-terracotta" />
+                        <span>ID / Credit: {cert.credentialId}</span>
+                      </div>
+                    )}
+
+                    {/* Summary */}
                     <p className="text-xs text-ink-muted leading-relaxed">{cert.summary}</p>
                   </div>
 
-                  {/* Actions */}
-                  <div className="md:col-span-3 flex flex-wrap items-center md:justify-end gap-2 pt-1 md:pt-0">
+                  {/* Card Footer Actions */}
+                  <div className="pt-4 border-t border-line flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setPreviewCert(cert)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line-strong hover:border-ink bg-paper text-xs font-medium text-ink transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink text-paper hover:bg-terracotta hover:text-white text-xs font-medium transition-colors shadow-sm"
                     >
-                      <Eye size={13} className="text-terracotta" />
-                      Preview
+                      <Eye size={13} /> View PDF
                     </button>
 
-                    {cert.verifyUrl && (
+                    <div className="flex items-center gap-1.5">
+                      {cert.verifyUrl && (
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-2 rounded-lg bg-terracotta-soft border border-terracotta/25 text-terracotta hover:bg-terracotta hover:text-white text-[10px] font-mono font-medium transition-colors inline-flex items-center gap-1"
+                          title="Verify Online Credential"
+                        >
+                          Verify <ExternalLink size={11} />
+                        </a>
+                      )}
+
                       <a
-                        href={cert.verifyUrl}
+                        href={encodedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-mono text-terracotta hover:bg-terracotta-soft transition-colors"
-                        title="Verify online credential"
+                        className="w-8 h-8 rounded-lg bg-surface border border-line hover:border-terracotta hover:text-terracotta flex items-center justify-center text-ink-secondary transition-colors"
+                        title="Open PDF in New Tab"
+                        aria-label={`Open ${cert.title} PDF`}
                       >
-                        Verify <ArrowUpRight size={12} />
+                        <ExternalLink size={14} />
                       </a>
-                    )}
 
-                    <a
-                      href={encodedUrl}
-                      download
-                      className="w-8 h-8 rounded-md border border-line hover:border-line-strong bg-paper flex items-center justify-center text-ink-secondary hover:text-ink transition-colors"
-                      title="Download PDF"
-                      aria-label={`Download ${cert.title}`}
-                    >
-                      <Download size={14} />
-                    </a>
+                      <a
+                        href={encodedUrl}
+                        download
+                        className="w-8 h-8 rounded-lg bg-surface border border-line hover:border-terracotta hover:text-terracotta flex items-center justify-center text-ink-secondary transition-colors"
+                        title="Download PDF"
+                        aria-label={`Download ${cert.title} PDF`}
+                      >
+                        <Download size={14} />
+                      </a>
+                    </div>
                   </div>
                 </motion.article>
               );
             })}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
 
       {/* Animated PDF Preview Modal */}
@@ -208,7 +289,6 @@ export function Certifications() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-5xl h-[88vh] rounded-xl overflow-hidden bg-paper border border-line shadow-2xl flex flex-col"
             >
-              {/* Modal Header */}
               <div className="px-5 py-3.5 border-b border-line flex items-center justify-between gap-4 bg-paper">
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono text-ink-muted truncate">
@@ -250,7 +330,6 @@ export function Certifications() {
                 </div>
               </div>
 
-              {/* Embedded PDF */}
               <div className="flex-1 bg-surface">
                 <iframe
                   src={encodeURI(previewCert.fileUrl)}

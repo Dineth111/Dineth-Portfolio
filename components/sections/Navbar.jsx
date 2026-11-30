@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ReadingBar, EDITORIAL_EASE } from '@/components/MotionPrimitives';
@@ -154,6 +154,42 @@ export function Navbar() {
               </nav>
 
               <div className="pt-8 border-t border-line space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={personal.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-xl bg-surface hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors"
+                    aria-label="GitHub"
+                  >
+                    <Github size={17} />
+                  </a>
+                  <a
+                    href={personal.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-xl bg-surface hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin size={17} />
+                  </a>
+                  <a
+                    href={personal.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-xl bg-surface hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors"
+                    aria-label="WhatsApp"
+                  >
+                    <MessageCircle size={17} />
+                  </a>
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="w-10 h-10 rounded-xl bg-surface hover:bg-terracotta border border-line hover:border-terracotta flex items-center justify-center text-ink-secondary hover:text-white transition-colors"
+                    aria-label="Email"
+                  >
+                    <Mail size={17} />
+                  </a>
+                </div>
                 <a
                   href={personal.resumeUrl}
                   target="_blank"
@@ -162,7 +198,6 @@ export function Navbar() {
                 >
                   Download Résumé (PDF) <ArrowUpRight size={15} />
                 </a>
-                <p className="text-xs font-mono text-ink-muted">{personal.email}</p>
               </div>
             </motion.div>
           )}
