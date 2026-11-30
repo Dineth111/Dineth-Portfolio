@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Mail,
   Copy,
@@ -14,9 +15,11 @@ import {
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { contactFormSchema } from '@/lib/validation';
+import { Reveal } from '@/components/MotionPrimitives';
 
 export function Contact() {
   const { personal } = portfolioData;
+  const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -100,7 +103,7 @@ export function Contact() {
       <div className="max-w-5xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left: Direct Channels */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <span className="text-xs font-mono text-ink-muted uppercase tracking-wider">
                 05 / Contact
@@ -109,7 +112,7 @@ export function Contact() {
                 Have a project or role in <span className="italic text-terracotta">mind</span>?
               </h2>
               <p className="text-sm sm:text-[15px] text-ink-secondary leading-[1.7]">
-                I&apos;m open to software engineering internships, graduate roles, and freelance web or mobile builds. Reach out directly or send a note here.
+                Open to software engineering collaborations, ERP &amp; full-stack consulting, and mobile product builds. Reach out directly or send a note here.
               </p>
             </div>
 
@@ -145,11 +148,11 @@ export function Contact() {
                 </button>
               </div>
 
-              {/* WhatsApp */}
+              {/* Phone & WhatsApp */}
               <div className="py-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                    WhatsApp
+                    Phone / WhatsApp
                   </div>
                   <div className="font-medium text-ink mt-0.5">{personal.whatsapp}</div>
                 </div>
@@ -163,7 +166,7 @@ export function Contact() {
                 </a>
               </div>
 
-              {/* Location & Hours */}
+              {/* Location & Response */}
               <div className="py-4 grid grid-cols-2 gap-4">
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
@@ -207,10 +210,10 @@ export function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Clean Bordered Form */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-lg border border-line bg-surface/50">
+          <Reveal delay={0.1} className="lg:col-span-7 p-6 sm:p-8 rounded-xl border border-line bg-surface/50 shadow-sm">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
               {/* Spam Honeypot */}
               <input
@@ -297,14 +300,16 @@ export function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <button
+                <motion.button
+                  whileHover={reduce ? undefined : { y: -1 }}
+                  whileTap={reduce ? undefined : { scale: 0.98 }}
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white disabled:opacity-60 text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white disabled:opacity-60 text-sm font-medium transition-colors shadow-sm"
                 >
                   {isSubmitting ? 'Sending...' : 'Send message'}
                   <Send size={14} />
-                </button>
+                </motion.button>
 
                 <div className="flex items-center gap-3 text-xs font-mono text-ink-muted">
                   <a
@@ -326,7 +331,11 @@ export function Contact() {
               </div>
 
               {submissionStatus === 'success' && (
-                <div className="p-4 rounded-md border border-line-strong bg-paper text-xs space-y-2">
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 rounded-md border border-line-strong bg-paper text-xs space-y-2"
+                >
                   <div className="flex items-center gap-2 font-semibold text-ink">
                     <CheckCircle2 size={16} className="text-terracotta shrink-0" />
                     Message sent to {personal.email}
@@ -334,11 +343,15 @@ export function Contact() {
                   <p className="text-ink-secondary">
                     Thanks for reaching out—I&apos;ll get back to you within 24 hours.
                   </p>
-                </div>
+                </motion.div>
               )}
 
               {submissionStatus === 'error' && (
-                <div className="p-4 rounded-md border border-terracotta/40 bg-terracotta-soft text-xs space-y-2.5">
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 rounded-md border border-terracotta/40 bg-terracotta-soft text-xs space-y-2.5"
+                >
                   <div className="flex items-center gap-2 font-semibold text-ink">
                     <AlertCircle size={16} className="text-terracotta shrink-0" />
                     Direct email fallback ready
@@ -362,10 +375,10 @@ export function Contact() {
                       Open Mail App
                     </a>
                   </div>
-                </div>
+                </motion.div>
               )}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

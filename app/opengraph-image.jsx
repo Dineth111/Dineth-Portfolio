@@ -56,8 +56,8 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Software developer &amp; <br />
-            <span style={{ color: '#C2410C', fontStyle: 'italic' }}>IT project manager.</span>
+            Associate Software <br />
+            <span style={{ color: '#C2410C', fontStyle: 'italic' }}>Engineer &amp; Builder.</span>
           </h1>
           <p
             style={{
@@ -67,7 +67,7 @@ export default async function Image() {
               maxWidth: '880px',
             }}
           >
-            Web, mobile, and AI applications — React, Next.js, React Native, Kotlin, Python &amp; MERN.
+            MERN ERP systems, React Native mobile apps &amp; AI tools — Raxwo Pvt Ltd · SLIIT · AASL.
           </p>
         </div>
 

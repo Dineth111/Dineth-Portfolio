@@ -27,11 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL('https://dineth-sanjula.vercel.app'),
   title: {
-    default: 'Dineth Sanjula — Software Developer & IT Project Manager',
+    default: 'Dineth Sanjula — Associate Software Engineer & Full-Stack Developer',
     template: '%s — Dineth Sanjula',
   },
   description:
-    'Portfolio of Dineth Sanjula Weerakkody — IT undergraduate at SLIIT and software developer building web, mobile, and AI applications.',
+    'Portfolio of Dineth Sanjula Weerakkody — Associate Software Engineer at Raxwo Pvt Ltd & IT undergraduate at SLIIT building MERN ERP systems, mobile apps, and AI tools.',
   keywords: [
     'Dineth Sanjula',
     'Dineth Sanjula Weerakkody',

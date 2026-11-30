@@ -5,75 +5,92 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { TextMask, ParallaxImage, EDITORIAL_EASE } from '@/components/MotionPrimitives';
 
 export function Hero() {
   const { personal } = portfolioData;
-  const shouldReduceMotion = useReducedMotion();
-
-  const fadeUp = shouldReduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 12 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-      };
+  const reduce = useReducedMotion();
 
   return (
     <section
       id="home"
-      className="pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8"
       aria-label="Introduction"
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+      <div className="max-w-5xl mx-auto space-y-14 sm:space-y-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left: Editorial Intro */}
-          <motion.div {...fadeUp} className="lg:col-span-8 space-y-7">
-            {/* Location & Availability line */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-ink-muted">
-              <span className="inline-flex items-center gap-2 text-ink-secondary">
+          <div className="lg:col-span-7 space-y-6">
+            {/* Status Line */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+              className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-ink-muted"
+            >
+              <span className="inline-flex items-center gap-2 text-ink">
                 <span className="w-2 h-2 rounded-full bg-terracotta" />
-                {personal.location}
+                {personal.currentRole} · Raxwo Pvt Ltd
               </span>
               <span aria-hidden="true">/</span>
-              <span>{personal.availabilityStatus}</span>
-            </div>
+              <span>{personal.location}</span>
+            </motion.div>
 
-            {/* Display Heading */}
-            <h1 className="font-serif text-[42px] sm:text-[58px] lg:text-[66px] leading-[1.06] tracking-tight text-ink">
-              Software developer &amp;{' '}
-              <span className="italic text-terracotta">IT project manager</span>{' '}
-              building web, mobile, and AI applications.
+            {/* Masked Kinetic Display Heading */}
+            <h1 className="font-serif text-[42px] sm:text-[56px] lg:text-[64px] leading-[1.05] tracking-tight text-ink">
+              <TextMask delay={0.05}>Associate Software</TextMask>
+              <TextMask delay={0.14}>
+                Engineer <span className="italic text-terracotta">&amp; Full-Stack</span>
+              </TextMask>
+              <TextMask delay={0.22}>Builder.</TextMask>
             </h1>
 
-            {/* Grounded intro paragraph */}
-            <p className="text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-2xl">
-              I&apos;m <strong className="font-semibold text-ink">{personal.fullName}</strong>, an Information Technology undergraduate at{' '}
-              <span className="text-ink font-medium">{personal.educationInstitution}</span> and recent IT intern at{' '}
-              <span className="text-ink font-medium">Airport &amp; Aviation Services (AASL)</span>. {personal.pitch}
-            </p>
+            {/* Pitch */}
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: EDITORIAL_EASE }}
+              className="text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-xl"
+            >
+              I&apos;m <strong className="font-semibold text-ink">{personal.fullName}</strong>. {personal.pitch}
+            </motion.p>
 
             {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.38, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
+              <motion.a
+                whileHover={reduce ? undefined : { y: -2 }}
+                whileTap={reduce ? undefined : { scale: 0.98 }}
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white text-sm font-medium transition-colors shadow-sm"
               >
-                Selected work
+                Explore work
                 <ArrowDownRight size={16} />
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
+                whileHover={reduce ? undefined : { y: -2 }}
+                whileTap={reduce ? undefined : { scale: 0.98 }}
                 href={personal.resumeUrl}
                 download="Dineth_Sanjula_CV.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-line-strong hover:border-ink text-ink text-sm font-medium bg-transparent hover:bg-surface/70 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-line-strong hover:border-ink text-ink text-sm font-medium bg-elevated/60 hover:bg-surface transition-colors"
               >
                 <Download size={15} />
-                Download résumé
-              </a>
-            </div>
+                Download CV
+              </motion.a>
+            </motion.div>
 
             {/* Quiet direct links */}
-            <div className="pt-4 border-t border-line flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-mono text-ink-secondary">
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.46 }}
+              className="pt-4 border-t border-line flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-mono text-ink-secondary"
+            >
               <a
                 href={personal.github}
                 target="_blank"
@@ -96,38 +113,53 @@ export function Hero() {
               >
                 {personal.email}
               </a>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Right: Clean Framed Portrait */}
+          {/* Right: Editorial Framed Portrait with Parallax */}
           <motion.figure
-            {...(shouldReduceMotion
-              ? {}
-              : {
-                  initial: { opacity: 0, y: 14 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
-                })}
-            className="lg:col-span-4 max-w-[280px] sm:max-w-[320px] lg:max-w-none w-full"
+            initial={reduce ? false : { opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.16, ease: EDITORIAL_EASE }}
+            className="lg:col-span-5 max-w-[320px] sm:max-w-[360px] lg:max-w-none w-full mx-auto lg:mx-0 group"
           >
-            <div className="p-2 bg-surface border border-line rounded-lg">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded bg-surface">
+            <div className="p-2.5 bg-surface border border-line rounded-2xl shadow-md">
+              <ParallaxImage className="aspect-[4/5] w-full rounded-xl bg-surface" offset={16}>
                 <Image
                   src={personal.profilePhoto}
                   alt={personal.fullName}
                   fill
                   priority
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 320px, 340px"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 360px, 420px"
                 />
-              </div>
+              </ParallaxImage>
             </div>
-            <figcaption className="mt-3 flex items-center justify-between text-[11px] font-mono text-ink-muted">
-              <span>W. A. Dineth Sanjula</span>
+            <figcaption className="mt-3 px-1 flex items-center justify-between text-[11px] font-mono text-ink-muted">
+              <span>Dineth Sanjula Weerakkody</span>
               <span>BSc (Hons) IT · SLIIT</span>
             </figcaption>
           </motion.figure>
         </div>
+
+        {/* Grounded Editorial Highlights Bar */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5, ease: EDITORIAL_EASE }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-line"
+        >
+          {personal.highlights.map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-3">
+              <span className="font-serif text-3xl sm:text-4xl text-terracotta">
+                {stat.value}
+              </span>
+              <span className="text-xs font-mono uppercase tracking-wider text-ink-secondary">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
