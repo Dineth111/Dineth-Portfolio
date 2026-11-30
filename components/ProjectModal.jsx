@@ -1,149 +1,126 @@
 'use client';
 
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Github, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
-import Image from 'next/image';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { X, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { ProjectPreview } from '@/components/ProjectPreview';
 
 export function ProjectModal({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
-        />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/55 backdrop-blur-xs overflow-y-auto"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-2xl rounded-xl bg-paper border border-line shadow-2xl overflow-hidden my-8"
+      >
+        {/* Header */}
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="text-[11px] font-mono text-ink-muted">
+              {project.category} · {project.year}
+            </div>
+            <h2
+              id="project-modal-title"
+              className="font-serif text-2xl sm:text-3xl text-ink truncate"
+            >
+              {project.title}
+            </h2>
+          </div>
 
-        {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-3xl glass-card bg-white dark:bg-[#020617]/95 border border-slate-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10 my-8 text-slate-800 dark:text-slate-200"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-        >
-          {/* Close Button */}
           <button
+            type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 border border-white/20 flex items-center justify-center text-white transition-colors"
-            aria-label="Close dialog"
+            className="w-9 h-9 rounded-md border border-line hover:border-line-strong bg-surface/70 flex items-center justify-center text-ink-secondary hover:text-ink transition-colors shrink-0"
+            aria-label="Close project overview"
           >
-            <X size={20} />
+            <X size={17} />
           </button>
+        </div>
 
-          {/* Project Media Header */}
-          <div className="relative w-full h-64 sm:h-80 bg-slate-900 overflow-hidden">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 800px"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2">
-                {project.category}
-              </span>
-              <h2 id="modal-title" className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">
-                {project.title}
-              </h2>
-            </div>
+        {/* Body */}
+        <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+          <ProjectPreview project={project} compact />
+
+          <div className="space-y-2">
+            <h3 className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+              Overview
+            </h3>
+            <p className="text-sm text-ink-secondary leading-[1.7]">
+              {project.longDescription || project.description}
+            </p>
           </div>
 
-          {/* Modal Content */}
-          <div className="p-6 sm:p-8 space-y-6 max-h-[60vh] overflow-y-auto">
-            <div>
-              <h3 className="text-xs uppercase font-black tracking-widest text-emerald-600 dark:text-emerald-400 mb-2 flex items-center gap-2">
-                <Layers size={14} /> Project Overview
+          {project.highlights?.length > 0 && (
+            <div className="space-y-2.5">
+              <h3 className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+                Key Details
               </h3>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-light leading-relaxed">
-                {project.longDescription || project.description}
-              </p>
-            </div>
-
-            {/* Highlights */}
-            {project.highlights && project.highlights.length > 0 && (
-              <div>
-                <h3 className="text-xs uppercase font-black tracking-widest text-slate-500 dark:text-slate-400 mb-3">
-                  Key Features & Technical Implementations
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-2.5">
-                  {project.highlights.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/5 p-3 rounded-xl border border-slate-200 dark:border-white/5"
-                    >
-                      <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Tech Tags */}
-            <div>
-              <h3 className="text-xs uppercase font-black tracking-widest text-slate-500 dark:text-slate-400 mb-2">
-                Technologies Used
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium border border-emerald-500/20"
-                  >
-                    {tag}
-                  </span>
+              <ul className="space-y-2 text-sm text-ink-secondary">
+                {project.highlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="text-terracotta font-mono text-xs mt-1">—</span>
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+          )}
 
-            {/* Actions */}
-            <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white dark:bg-white dark:text-black hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-400 dark:hover:text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm"
-                >
-                  <Github size={16} /> View Source
-                </a>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm"
-                  >
-                    <ExternalLink size={16} /> Live Demo
-                  </a>
-                )}
-              </div>
-
-              <Link
-                href={`/projects/${project.slug}`}
-                onClick={onClose}
-                className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 hover:underline underline-offset-4"
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 rounded text-[11px] font-mono text-ink-secondary bg-surface border border-line"
               >
-                Dedicated Page &rarr;
-              </Link>
-            </div>
+                {tag}
+              </span>
+            ))}
           </div>
-        </motion.div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 py-4 border-t border-line bg-surface/50 flex flex-wrap items-center justify-between gap-3">
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink text-paper hover:bg-terracotta hover:text-white text-xs font-medium transition-colors"
+          >
+            View on GitHub <ArrowUpRight size={14} />
+          </a>
+
+          <Link
+            href={`/projects/${project.slug}`}
+            onClick={onClose}
+            className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-terracotta transition-colors"
+          >
+            Open full case study <ArrowRight size={14} />
+          </Link>
+        </div>
       </div>
-    </AnimatePresence>
+    </div>
   );
 }

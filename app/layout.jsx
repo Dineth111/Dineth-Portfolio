@@ -1,14 +1,20 @@
-import { Outfit, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { LenisProvider } from '@/components/LenisProvider';
-import { ScrollProgress } from '@/components/ScrollProgress';
-import { CustomCursor } from '@/components/CustomCursor';
 import { JsonLd } from '@/components/JsonLd';
 
-const outfit = Outfit({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -21,11 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL('https://dineth-sanjula.vercel.app'),
   title: {
-    default: 'Dineth Sanjula | Software Developer & Project Manager',
-    template: '%s | Dineth Sanjula',
+    default: 'Dineth Sanjula — Software Developer & IT Project Manager',
+    template: '%s — Dineth Sanjula',
   },
   description:
-    'Portfolio of Dineth Sanjula (Weerakkody) — IT Undergraduate & Software Developer specializing in modern web and mobile applications (React, Next.js, React Native, Kotlin, Spring Boot, MERN).',
+    'Portfolio of Dineth Sanjula Weerakkody — IT undergraduate at SLIIT and software developer building web, mobile, and AI applications.',
   keywords: [
     'Dineth Sanjula',
     'Dineth Sanjula Weerakkody',
@@ -44,24 +50,24 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://dineth-sanjula.vercel.app',
-    title: 'Dineth Sanjula | Software Developer & Project Manager',
+    title: 'Dineth Sanjula — Software Developer & IT Project Manager',
     description:
-      'Explore projects, engineering capabilities, and portfolio works by Dineth Sanjula.',
-    siteName: 'Dineth Sanjula Portfolio',
+      'Selected projects, experience, and verified credentials of Dineth Sanjula Weerakkody.',
+    siteName: 'Dineth Sanjula',
     images: [
       {
         url: '/profile.jpg',
         width: 800,
         height: 800,
-        alt: 'Dineth Sanjula - Software Developer',
+        alt: 'Dineth Sanjula',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dineth Sanjula | Software Developer',
+    title: 'Dineth Sanjula — Software Developer',
     description:
-      'IT Undergraduate & Software Developer specializing in modern web and mobile applications.',
+      'IT undergraduate and software developer specializing in web, mobile, and AI applications.',
     images: ['/profile.jpg'],
   },
   robots: {
@@ -75,15 +81,12 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: '/favicon.ico',
-  },
 };
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#020617' },
+    { media: '(prefers-color-scheme: light)', color: '#FAF9F6' },
+    { media: '(prefers-color-scheme: dark)', color: '#111110' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -91,17 +94,17 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${outfit.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <JsonLd />
       </head>
-      <body className="font-outfit antialiased bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 min-h-screen transition-colors duration-300">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
-          <LenisProvider>
-            <ScrollProgress />
-            <CustomCursor />
-            {children}
-          </LenisProvider>
+      <body className="font-sans antialiased bg-paper text-ink min-h-screen">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <LenisProvider>{children}</LenisProvider>
         </ThemeProvider>
       </body>
     </html>

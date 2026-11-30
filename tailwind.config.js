@@ -10,68 +10,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+        paper: 'var(--bg)',
+        surface: 'var(--surface)',
+        elevated: 'var(--surface-elevated)',
+        ink: {
+          DEFAULT: 'var(--ink)',
+          secondary: 'var(--ink-secondary)',
+          muted: 'var(--ink-muted)',
         },
-        border: 'var(--border)',
-        primary: {
-          DEFAULT: '#10b981', // emerald-500
-          foreground: '#ffffff',
-          dark: '#059669',
-          light: '#34d399',
+        line: {
+          DEFAULT: 'var(--line)',
+          strong: 'var(--line-strong)',
         },
-        accent: {
-          cyan: '#06b6d4',
-          violet: '#8b5cf6',
-          emerald: '#10b981',
+        terracotta: {
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          soft: 'var(--accent-soft)',
         },
       },
       fontFamily: {
-        outfit: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
-        sans: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
-        tightest: '-0.06em',
-        tighter: '-0.04em',
-        tight: '-0.02em',
-        wide: '0.02em',
-        wider: '0.05em',
-        widest: '0.2em',
-        superwidest: '0.4em',
-      },
-      animation: {
-        'slow-spin': 'slow-spin 40s linear infinite',
-        float: 'float 6s ease-in-out infinite',
-        pulseGlow: 'pulseGlow 4s ease-in-out infinite',
-        grid: 'grid-move 20s linear infinite',
-      },
-      keyframes: {
-        'slow-spin': {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-15px)' },
-        },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.8' },
-        },
-        'grid-move': {
-          from: { backgroundPosition: '0 0' },
-          to: { backgroundPosition: '40px 40px' },
-        },
+        tightest: '-0.04em',
+        tighter: '-0.025em',
+        tight: '-0.015em',
       },
     },
   },
-  plugins: [
-    function ({ addVariant }) {
-      addVariant('light', ':root:not(.dark) &');
-    },
-  ],
+  plugins: [],
 };

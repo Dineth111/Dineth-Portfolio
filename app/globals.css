@@ -3,113 +3,68 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --border: #e2e8f0;
-  --primary: #059669;
-  --primary-glow: rgba(5, 150, 105, 0.4);
-  --secondary: #0891b2;
+  --bg: #faf9f6;
+  --surface: #f2f0eb;
+  --surface-elevated: #ffffff;
+  --ink: #141413;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --line: #e5e2dc;
+  --line-strong: #d4cfc7;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-soft: rgba(194, 65, 12, 0.08);
 }
 
 .dark {
-  --background: #020617;
-  --foreground: #f8fafc;
-  --card: rgba(255, 255, 255, 0.03);
-  --card-foreground: #f8fafc;
-  --border: rgba(255, 255, 255, 0.08);
-  --primary: #10b981;
-  --primary-glow: rgba(16, 185, 129, 0.5);
-  --secondary: #06b6d4;
+  --bg: #111110;
+  --surface: #181816;
+  --surface-elevated: #1f1e1c;
+  --ink: #eceae4;
+  --ink-secondary: #a8a29e;
+  --ink-muted: #78716c;
+  --line: #272623;
+  --line-strong: #3a3834;
+  --accent: #ea580c;
+  --accent-hover: #f97316;
+  --accent-soft: rgba(234, 88, 12, 0.14);
 }
 
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-700 dark:selection:text-emerald-300;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "ss01" on, "cv01" on;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
   }
 }
 
-@layer utilities {
-  .glass-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
-  }
-
-  .dark .glass-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  }
-
-  .glass-card-elevated {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(226, 232, 240, 1);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
-  }
-
-  .dark .glass-card-elevated {
-    background: rgba(3, 6, 23, 0.85);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
-  }
-
-  .text-glow-emerald {
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
-  }
-
-  .text-glow-cyan {
-    text-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
-  }
-
-  .mask-radial {
-    mask-image: radial-gradient(circle at center, black, transparent 80%);
-  }
-}
-
-@keyframes grid-move {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 50px 50px;
-  }
-}
-
-.animate-grid {
-  animation: grid-move 20s linear infinite;
-  background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
-.dark .animate-grid {
-  background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-}
-
-/* Custom Scrollbar */
+/* Restrained scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #10b981, #06b6d4);
+  background: var(--line-strong);
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
 }
